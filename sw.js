@@ -1,5 +1,5 @@
 // Sunward service worker: keeps the app usable offline. All sun and moon maths runs in the page, so the shell is all it needs.
-const CACHE = 'sunward-v3';
+const CACHE = 'sunward-v4';
 const SHELL = ['./', 'manifest.webmanifest', 'icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())));
