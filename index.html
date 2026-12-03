@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Sunward">
-<style>:root{--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px)}html{background:var(--p3,#050506)}html,body{height:100dvh}body>.app{position:fixed;inset:0;height:auto}.pwa{--sat:calc(env(safe-area-inset-top,0px) + 18px)}body{margin:0}[hidden]{display:none!important}</style></head><body>
+<style>:root{--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px)}html{background:#050506}html,body{height:100dvh}body>.app{position:fixed;inset:0;height:auto}.pwa{--sat:calc(env(safe-area-inset-top,0px) + 18px)}body{margin:0}[hidden]{display:none!important}</style></head><body>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -634,7 +634,7 @@ const hero=$('hero'),curve=$('curve');
 let geo={W:0,H:0,hy:0,sc:1,xy:[],m:0,xw:0,Y:a=>0};
 
 function tint(k){if(!changed('tint',String(k)))return;const r=document.documentElement.style,m=(c,f,b)=>rgb(c.map((v,i)=>Math.round(v*f+b[i])));
-  r.setProperty('--accent',rgb(k[5]));r.setProperty('--pane',m(k[0],.2,[5,7,13]));r.setProperty('--p1',m(k[0],.5,[6,8,16]));r.setProperty('--p2',m(k[1],.3,[6,8,16]));r.setProperty('--p3',m(k[2],.1,[5,6,12]));r.setProperty('--orb',rgb(k[4],.2))}
+  r.setProperty('--accent',rgb(k[5]));r.setProperty('--pane',m(k[0],.2,[5,7,13]));r.setProperty('--p1',m(k[0],.5,[6,8,16]));r.setProperty('--p2',m(k[1],.3,[6,8,16]));r.setProperty('--p3',m(k[2],.1,[5,6,12]));r.setProperty('--orb',rgb(k[4],.2));if(typeof band==='function')band()}
 function solarDay(day){if(day.sp===undefined){day.sp='';const yr=new Date(day.wallMid).getUTCFullYear();for(let k=0;k<4;k++)if(getDay(S.loc,seasonPoint(yr,k)).key===day.key)day.sp=SP[k]}return day.sp}
 function heroStatic(day){
   const W=hero.clientWidth,H=hero.clientHeight;if(!W||!H)return;
@@ -845,11 +845,15 @@ function setView(ts){cancelAnimationFrame(S.anim);S.anim=0;S.view=ts;schedule()}
 
 /* ───────── Interaction ───────── */
 const wideMQ=matchMedia('(min-width:1240px)');
+/* Installed app: iOS paints the strip below the page in the theme colour, so match it to whatever touches the bottom edge */
+function band(){const m=document.querySelector('meta[name=theme-color]'),r=document.documentElement;if(!m||!r.classList.contains('pwa'))return;
+  const c=$('app').dataset.tab==='sky'||matchMedia('(min-width:700px), (min-aspect-ratio:5/4) and (min-width:560px)').matches?'#050506':getComputedStyle(r).getPropertyValue('--p3').trim()||'#050506';if(m.content!==c)m.content=c}
+addEventListener('resize',()=>band());
 function setTab(tab,keep){
   S.tab=tab;const eff=tab==='all'&&!wideMQ.matches?'today':tab;$('app').dataset.tab=eff;
   [...$('tabs').children].forEach((b,i)=>{const on=b.dataset.tab===eff;b.setAttribute('aria-selected',on);if(on)$('tabs').style.setProperty('--i',i)});
   try{history.replaceState(null,'','#'+eff)}catch(e){}
-  persist();if(!keep){$('app').scrollTop=0;$('pane').scrollTop=0}render();
+  persist();band();if(!keep){$('app').scrollTop=0;$('pane').scrollTop=0}render();
   const pv={today:'overview',year:'year',events:'events'}[eff];if(pv&&!$(pv).dataset.seen)setTimeout(()=>{$(pv).dataset.seen=1},1300);
 }
 wideMQ.addEventListener('change',()=>setTab(S.tab,true));
