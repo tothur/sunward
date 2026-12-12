@@ -19,7 +19,7 @@
 /* Layout: the sky is the page. One pane on phones (sky above, cards below, floating tabs),
    two panes on foldables/tablets (sky stays put, content scrolls beside it),
    three columns on laptops (sky | today + year | events). Single dark look: the palette follows the sun, not the OS theme. */
-:root{color-scheme:dark;--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px);--ink:#f4f6fb;--ink-2:rgba(236,240,250,.68);--ink-3:rgba(236,240,250,.42);--line:rgba(255,255,255,.09);--card:rgba(255,255,255,.055);--card-2:rgba(255,255,255,.09);--pane:#070b16;--accent:#8fb8ff;--sun:#ff9d4d;--gold:#ffd166;--blue:#6aa8ff;--violet:#9a86ff;--noon:#ffffff;--b-night:#0a0e26;--b-astro:#1d1a4d;--b-naut:#3b2a73;--b-civil:#8a4a86;--b-gold:#f2a268;--b-day:#62b2f2;--display:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",system-ui,"Geist","Segoe UI",Roboto,sans-serif;--ui:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",system-ui,"Geist","Segoe UI",Roboto,sans-serif;--ease:cubic-bezier(.2,.8,.2,1)}
+:root{--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);color-scheme:dark;--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px);--ink:#f4f6fb;--ink-2:rgba(239,244,255,.84);--ink-3:rgba(229,237,255,.74);--line:rgba(255,255,255,.09);--card:rgba(255,255,255,.055);--card-2:rgba(255,255,255,.09);--pane:#070b16;--accent:#8fb8ff;--sun:#ff9d4d;--gold:#ffd166;--blue:#6aa8ff;--violet:#9a86ff;--noon:#ffffff;--b-night:#0a0e26;--b-astro:#24205c;--b-naut:#56478d;--b-civil:#bd88aa;--b-gold:#ffc292;--b-day:#91c7ff;--display:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",system-ui,"Geist","Segoe UI",Roboto,sans-serif;--ui:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",system-ui,"Geist","Segoe UI",Roboto,sans-serif;--ease:cubic-bezier(.2,.8,.2,1)}
 *{box-sizing:border-box}
 html,body{height:100%}
 body{background:#050506;color:var(--ink);font-family:var(--ui);font-size:15px;line-height:1.4;overflow:hidden;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
@@ -29,10 +29,10 @@ small{font-size:.62em;font-weight:500;letter-spacing:.04em;margin-left:.2em;opac
 .gut{padding-left:max(16px,var(--sal));padding-right:max(16px,var(--sar))}
 .hero .gut{padding-left:max(16px,var(--hl));padding-right:max(16px,var(--hr))}
 .safe{position:absolute;top:0;height:0;left:var(--hl);right:var(--hr);pointer-events:none}
-.app{height:100%;overflow-y:auto;overscroll-behavior:contain;background:radial-gradient(62% 46% at 90% 0%,color-mix(in srgb,var(--accent) 30%,transparent),transparent 72%),radial-gradient(55% 40% at 55% 62%,var(--orb,transparent),transparent 75%),radial-gradient(75% 50% at 6% 100%,var(--orb,transparent),transparent 72%),linear-gradient(180deg,var(--p1,#0b1226),var(--p2,#0a0f20) 55%,var(--p3,#070a14))}
+.app{height:100%;overflow-y:auto;overscroll-behavior:contain;background:radial-gradient(52% 55% at 86% 0%,color-mix(in srgb,var(--accent) 15%,transparent),transparent 72%),radial-gradient(50% 45% at 52% 46%,var(--orb,transparent),transparent 75%),radial-gradient(75% 50% at 6% 100%,var(--orb,transparent),transparent 72%),linear-gradient(180deg,var(--p1,#0b1226),var(--p2,#0a0f20) 55%,var(--p3,#070a14))}
 /* ───────── Sky ───────── */
 .hero{--hl:var(--sal);--hr:var(--sar);position:relative;height:72%;min-height:430px;overflow:hidden;container-type:size;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:ew-resize;background:#000;--foot:calc(16px + var(--sab,0px))}
-.sky{position:absolute;inset:0 0 auto 0;height:var(--hy,62%);overflow:hidden;--sg:var(--s-top,#0b1030) 0%,var(--s-up,#101c48) 40%,var(--s-mid,#16214f) 77%,var(--s-low,#23306a) 93%,var(--s-hor,#2a2f6e) 100%;background:linear-gradient(to bottom,var(--sg));background:linear-gradient(to bottom in oklab,var(--sg))}
+.sky{position:absolute;inset:0 0 auto 0;height:var(--hy,62%);overflow:hidden;--sg:var(--s-top,#0b1030) 0%,var(--s-up,#101c48) 37%,var(--s-mid,#16214f) 74%,var(--s-low,#23306a) 93%,var(--s-hor,#2a2f6e) 100%;background:linear-gradient(to bottom,var(--sg));background:linear-gradient(to bottom in oklab,var(--sg))}
 .sky canvas{position:absolute;inset:0;width:100%;height:100%;opacity:var(--stars,0)}
 .sky .tw{position:absolute;inset:0;animation:tw 3.6s ease-in-out infinite alternate}
 .hero[data-stars="0"] .sky canvas,.hero[data-stars="0"] .sky .tw{display:none}
@@ -41,25 +41,32 @@ small{font-size:.62em;font-weight:500;letter-spacing:.04em;margin-left:.2em;opac
 .hero[data-glow="0"] .glow,.hero[data-disc="0"] .sunlayer{display:none}
 .sky::after{content:"";position:absolute;inset:auto 0 0 0;height:70%;background:radial-gradient(ellipse 24% 40% at var(--sx,50%) 100%,var(--hglow,transparent),transparent 72%),radial-gradient(ellipse 130% 19% at var(--sx,50%) 100%,var(--hglow2,transparent),transparent 74%),radial-gradient(ellipse 85% 62% at calc(100% - var(--sx,50%)) 100%,var(--venus,transparent),transparent 72%)}
 .sunlayer{position:absolute;inset:0 0 auto 0;height:var(--hy,62%);overflow:hidden;pointer-events:none}
-.disc{position:absolute;left:0;top:0;width:var(--ds,28px);height:var(--ds,28px);border-radius:50%;translate:calc(var(--sx,0px) - 50%) calc(var(--sy,0px) - 50%);scale:1 var(--sq,1);opacity:var(--disc-a,0);background:radial-gradient(circle,#fff 0,var(--d0,#fff) 46%,var(--d1,#fff) 100%);box-shadow:0 0 calc(var(--ds,28px)*.4) calc(var(--ds,28px)*.1) var(--d1,#fff),0 0 calc(var(--ds,28px)*1.4) calc(var(--ds,28px)*.22) var(--d2,#fff),0 0 calc(var(--ds,28px)*2.4) calc(var(--ds,28px)*.3) var(--d3,transparent)}
-.ground{position:absolute;inset:var(--hy,62%) 0 0 0;background:radial-gradient(ellipse 85% 150% at 50% 0,transparent 45%,rgba(0,0,0,.5)),linear-gradient(to bottom,var(--g-top,#05060c),#0b0908 46%,#040303)}
-.sky::before{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(255,255,255,.045),transparent 30%),radial-gradient(ellipse 140% 105% at 50% 100%,transparent 52%,rgba(0,2,14,.42) 100%)}
-.haze{position:absolute;left:-4%;right:-4%;top:calc(var(--hy,62%) - 4.2cqh);height:8cqh;background:linear-gradient(to bottom,transparent,color-mix(in srgb,var(--haze,transparent) 45%,transparent) 30%,var(--haze,transparent) 50%,var(--haze2,transparent) 58%,color-mix(in srgb,var(--haze2,transparent) 40%,transparent) 72%,transparent);pointer-events:none}
-.grain{position:absolute;inset:0;opacity:.045;pointer-events:none;background-size:160px}
-.mini-head{position:absolute;left:0;right:0;padding-left:var(--hl);padding-right:var(--hr);top:calc(max(12cqh,74px) + var(--sat,0px));display:grid;justify-items:center;gap:.5cqh;text-align:center;pointer-events:none;text-shadow:0 1px 18px rgba(0,0,0,.18)}
-.mini-head div{font-size:clamp(26px,min(7.2cqw,6cqh),46px);line-height:1.12;letter-spacing:-.022em}
+.disc{position:absolute;left:0;top:0;width:var(--ds,28px);height:var(--ds,28px);border-radius:50%;translate:calc(var(--sx,0px) - 50%) calc(var(--sy,0px) - 50%);scale:1 var(--sq,1);opacity:var(--disc-a,0);background:radial-gradient(circle,#fff 0,#fffef3 64%,var(--d0,#fff) 100%);box-shadow:0 0 calc(var(--ds,28px)*.4) calc(var(--ds,28px)*.1) var(--d0,#fff),0 0 calc(var(--ds,28px)*1.4) calc(var(--ds,28px)*.22) var(--d2,#fff),0 0 calc(var(--ds,28px)*2.4) calc(var(--ds,28px)*.3) var(--d3,transparent)}
+.ground{position:absolute;inset:var(--hy,62%) 0 0 0;background:radial-gradient(ellipse 85% 150% at 50% 0,transparent 35%,rgba(0,2,12,.46)),linear-gradient(to bottom,var(--g-top,#05060c),#111932 38%,#060b1b)}
+.sky::before{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(255,255,255,.015),transparent 30%),radial-gradient(ellipse 140% 105% at 50% 100%,transparent 52%,rgba(0,2,14,.42) 100%)}
+.haze{position:absolute;left:-4%;right:-4%;top:calc(var(--hy,62%) - 4.2cqh);height:8cqh;opacity:.5;background:linear-gradient(to bottom,transparent,color-mix(in srgb,var(--haze,transparent) 45%,transparent) 30%,var(--haze,transparent) 50%,var(--haze2,transparent) 58%,color-mix(in srgb,var(--haze2,transparent) 40%,transparent) 72%,transparent);pointer-events:none}
+.grain{position:absolute;inset:0;opacity:.028;pointer-events:none;background-size:160px}
+.mini-head{position:absolute;left:0;right:0;padding-inline:max(12px,var(--hl)) max(12px,var(--hr));top:calc(max(11.5cqh,72px) + var(--sat,0px));display:grid;justify-items:center;gap:.5cqh;text-align:center;pointer-events:none;text-shadow:0 1px 18px rgba(0,0,0,.18)}
+.mini-head div{font-size:clamp(26px,min(10.3cqw,6.1cqh),65px);line-height:1.13;letter-spacing:-.022em;text-wrap:balance}
 #mEv{font-weight:600}
-#mDur{font-weight:400;color:rgba(255,255,255,.86)}
-.mini-head #mIn{font-size:clamp(10px,1.7cqh,13px);font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:rgba(255,255,255,.55);min-height:1em}
+#mDur{font-size:clamp(23px,min(7.6cqw,5.6cqh),58px);font-weight:350;color:rgba(255,255,255,.86)}
+.mini-head #mIn{font-size:clamp(11px,1.9cqh,19px);font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:rgba(255,255,255,.55);min-height:1em}
 .mini-foot{position:absolute;inset:auto 0 0 0;padding-bottom:calc(var(--foot) + 8px);display:flex;justify-content:space-between;align-items:baseline;gap:16px;font-size:clamp(14px,2.1cqh,17px);font-weight:500;color:rgba(255,255,255,.8);pointer-events:none}
 .mini-foot{flex-wrap:wrap;row-gap:2px}.mini-foot>*{white-space:nowrap}
-.mini-foot button{pointer-events:auto;font-weight:500}
+.mini-foot button{pointer-events:auto;font-weight:500;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.mini-foot button::after{content:"";display:inline-block;width:.38em;height:.38em;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:translateY(-.21em) rotate(45deg);margin:0 .2em 0 .55em}
+@container (min-width:500px) and (min-height:650px){
+  .hero .mini-foot{padding-inline:max(6cqw,var(--hl)) max(6cqw,var(--hr));padding-bottom:calc(var(--foot) + 2.5cqh);font-size:clamp(17px,3.55cqw,22px);font-weight:400;color:var(--ink)}
+  #mDur{font-size:clamp(34px,min(9.6cqw,5.6cqh),58px)}
+  #mDur.long{font-size:clamp(28px,min(6.7cqw,5.6cqh),54px)}
+}
+@container (max-height:520px){.mini-head{top:calc(64px + var(--sat,0px));gap:1px}.mini-head div,#mDur{font-size:clamp(18px,5.3cqh,26px)}}
 .hero[data-mode=min] #locBtn,.hero[data-mode=min] #hcBtn{display:none}
 .hero[data-mode=min] .hero-top .pill{background:rgba(255,255,255,.1)}
 .hero[data-mode=min] .headline,.hero[data-mode=min] .hero-foot,.hero[data-mode=min] .hint,.hero[data-mode=min] .tk{display:none}
 .hero[data-mode=min] .curve path{filter:drop-shadow(0 0 4px rgba(255,255,255,.28))}
 .hero[data-mode=full] .mini-head,.hero[data-mode=full] .mini-foot{display:none}
-.ground::before{content:"";position:absolute;inset:0 0 auto 0;height:46%;background:radial-gradient(ellipse 16% 100% at var(--sx,50%) 0,var(--refl,transparent),transparent 78%),radial-gradient(ellipse 75% 26% at var(--sx,50%) 0,var(--refl2,transparent),transparent 72%)}
+.ground::before{content:"";position:absolute;inset:0 0 auto 0;height:42%;background:radial-gradient(ellipse 26% 100% at var(--sx,50%) 0,var(--refl,transparent),transparent 92%),radial-gradient(ellipse 75% 26% at var(--sx,50%) 0,var(--refl2,transparent),transparent 72%)}
 .curve{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .curve text{font:500 10px var(--ui);fill:rgba(255,255,255,.5);text-anchor:middle;letter-spacing:.04em}
 .hero-top{position:absolute;inset:0 0 auto 0;padding-top:calc(14px + var(--sat,0px));display:flex;align-items:center;gap:8px}
@@ -93,7 +100,7 @@ h1 i{font-style:normal;font-weight:300}
 .hint.off{opacity:0}
 /* ───────── Pane ───────── */
 .pane{padding-block:16px calc(96px + env(safe-area-inset-bottom,0px))}
-.view{display:none;animation:viewIn .5s var(--ease)}
+.view{display:none;scroll-margin-top:calc(112px + var(--sat));animation:viewIn .5s var(--ease)}
 .view[data-seen]{animation:viewQuick .28s ease-out}
 .view[data-seen] .card{animation:none}
 @keyframes viewQuick{from{opacity:.35}}
@@ -102,9 +109,9 @@ h1 i{font-style:normal;font-weight:300}
 .k{font-size:11px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3)}
 h2{margin:0;font:700 28px/1.1 var(--display);letter-spacing:-.022em}
 .vhead{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin:8px 4px 16px}
-.tabs{--n:4;position:fixed;z-index:20;left:calc(50% + (var(--sal) - var(--sar))/2);bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:grid;padding:5px;border:0;grid-template-columns:repeat(var(--n),1fr) 44px;border-radius:999px;background:rgba(255,255,255,.08);backdrop-filter:blur(36px) saturate(1.9) brightness(1.08);-webkit-backdrop-filter:blur(36px) saturate(1.9) brightness(1.08)}
+.tabs{--n:4;max-width:calc(100% - var(--sal) - var(--sar) - 16px);position:fixed;z-index:20;left:calc(50% + (var(--sal) - var(--sar))/2);bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:grid;padding:5px;border:0;grid-template-columns:repeat(var(--n),1fr) 44px;border-radius:999px;background:rgba(255,255,255,.08);backdrop-filter:blur(36px) saturate(1.9) brightness(1.08);-webkit-backdrop-filter:blur(36px) saturate(1.9) brightness(1.08)}
 .tabs::before{content:"";position:absolute;top:5px;bottom:5px;left:5px;transform:translateX(calc(var(--i,0)*100%));width:calc((100% - 54px)/var(--n));border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,.13));box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(255,255,255,.08),0 3px 12px rgba(0,0,0,.25);transition:transform .55s cubic-bezier(.3,1.35,.5,1)}
-.tabs button{position:relative;display:grid;justify-items:center;gap:2px;min-width:72px;padding:7px 8px 6px;font-size:11px;font-weight:500;color:var(--ink-2);transition:color .25s;border-radius:999px}
+.tabs button{position:relative;display:grid;justify-items:center;gap:2px;min-width:min(72px,calc((100vw - var(--sal) - var(--sar) - 70px)/4));padding:7px 8px 6px;font-size:11px;font-weight:500;color:var(--ink-2);transition:color .25s;border-radius:999px}
 .tabs button:hover{color:var(--ink)}
 .tabs button[aria-selected=true]{color:#fff}
 .tabs svg{width:20px;height:20px}
@@ -112,7 +119,7 @@ h2{margin:0;font:700 28px/1.1 var(--display);letter-spacing:-.022em}
 .app[data-tab=sky] .pane{display:none}
 .app[data-tab=sky] .hero{height:100%}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
-.card{min-width:0;animation:rise .8s var(--ease) both;animation-delay:calc(var(--n,0)*80ms + 150ms);container-type:inline-size;border:0;padding:18px 20px 20px;border-radius:28px;background:linear-gradient(180deg,rgba(255,255,255,.115),rgba(255,255,255,.06));box-shadow:0 14px 40px rgba(0,0,0,.22),inset 0 0 28px rgba(255,255,255,.03)}
+.card{min-width:0;animation:rise .8s var(--ease) both;animation-delay:calc(var(--n,0)*80ms + 150ms);container-type:inline-size;border:0;padding:18px 20px 20px;border-radius:28px;background:linear-gradient(155deg,rgba(195,222,255,.155),rgba(152,191,254,.09));box-shadow:0 8px 26px rgba(0,6,26,.14),inset 0 0 26px rgba(204,222,255,.04)}
 @keyframes rise{from{opacity:.4;transform:translateY(16px)}}
 .card.wide{grid-column:1/-1}
 #overview{container:ov/inline-size}
@@ -121,7 +128,7 @@ h2{margin:0;font:700 28px/1.1 var(--display);letter-spacing:-.022em}
 @container ov (min-width:1080px){#overview .cards{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .card h3{margin:0 0 12px;font-size:11px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3)}
 .big{text-wrap:balance;font:600 25px/1.15 var(--display);letter-spacing:-.02em}
-.sub{font-size:13px;color:rgba(255,255,255,.62)}
+.sub{font-size:14px;color:var(--ink-2)}
 .split{display:flex;align-items:center;justify-content:space-between;gap:14px}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:14px 10px;margin-top:16px}
 .stats div{display:grid;gap:2px;min-width:0;align-content:start}
@@ -131,14 +138,19 @@ h2{margin:0;font:700 28px/1.1 var(--display);letter-spacing:-.022em}
 .stats .v{white-space:nowrap;font-size:21px;font-weight:500;letter-spacing:-.012em}
 .up{color:#7fe0a5}
 .down{color:#ffb38a}
-.bar{position:relative;height:10px;border-radius:5px}
+.bar{position:relative;height:14px;border-radius:8px}
 .bar i{position:absolute;border-radius:2px;background:#fff;top:-6px;bottom:-6px;width:4px;margin-left:-2px;box-shadow:0 0 0 2px rgba(0,0,0,.28),0 0 10px rgba(255,255,255,.7)}
-.scale{display:flex;justify-content:space-between;margin-top:8px;font-size:10px;font-weight:500;color:var(--ink-3);letter-spacing:.04em}
+.scale{display:flex;justify-content:space-between;margin-top:8px;font-size:12px;font-weight:500;color:var(--ink-2);letter-spacing:.04em}
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px;font-size:12px;color:rgba(255,255,255,.6)}
 .legend span{display:inline-flex;align-items:center;gap:6px}
 .legend i{width:9px;height:9px;border-radius:3px}
+.daily .vhead{margin:0 0 10px;flex-wrap:wrap}
+.daily .k{margin-bottom:5px}
 .rows{display:grid}
-.row{display:flex;align-items:center;gap:12px;transition:opacity .3s;border-bottom:0;position:relative;padding:13px 2px}
+#cMoon .split svg{width:clamp(62px,29cqw,118px);height:auto;flex:none}
+#cMoon .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+@container (max-width:320px){#cMoon .big{font-size:21px}}
+.row{display:flex;align-items:center;gap:12px;transition:opacity .3s;border-bottom:1px solid var(--line);position:relative;padding:13px 2px}
 .row:last-child{border-bottom:0}
 .row .dot{flex:none;width:9px;height:9px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor}
 .row .l{flex:1;min-width:0;display:grid}
@@ -146,8 +158,8 @@ h2{margin:0;font:700 28px/1.1 var(--display);letter-spacing:-.022em}
 .row .l em{font-style:normal;font-size:12px;color:var(--ink-3)}
 .row .t{white-space:nowrap;text-align:right;font-size:17px;font-weight:400;color:rgba(255,255,255,.94)}
 .row .t em{display:block;font-style:normal;font-size:12px;font-weight:400;color:var(--ink-3)}
-.row.past{opacity:.42}
-.nowline{display:flex;align-items:center;gap:10px;padding:9px 0;font-weight:600;text-transform:uppercase;color:var(--accent);font-size:11px;letter-spacing:.08em}
+.row.past{opacity:.84}
+.nowline{display:flex;align-items:center;gap:14px;padding:15px 0;font-weight:600;text-transform:uppercase;color:var(--accent);font-size:13px;letter-spacing:.12em}
 .nowline::before,.nowline::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--accent))}
 .nowline::after{transform:scaleX(-1)}
 .mini{display:grid;gap:9px}
@@ -158,7 +170,7 @@ h2{margin:0;font:700 28px/1.1 var(--display);letter-spacing:-.022em}
 @container (max-width:290px){.mini div{flex-direction:column;align-items:flex-start;gap:2px}.mini b{padding-left:16px}}
 .dial{flex:none;width:clamp(100px,38cqw,150px);height:auto;aspect-ratio:1}
 .split>div:first-child{min-width:0}
-.big i{font-style:normal;font-weight:400;color:var(--accent)}
+.big i{font-style:normal;font-weight:400;color:var(--ink-2)}
 .wave{position:relative;height:78px;margin-top:16px}
 .wave svg{display:block;width:100%;height:100%;overflow:visible}
 .wave i{position:absolute;width:9px;height:9px;margin:-4.5px;border-radius:50%;box-shadow:0 0 0 2px rgba(0,0,0,.35)}
@@ -181,14 +193,15 @@ h2{margin:0;font:700 28px/1.1 var(--display);letter-spacing:-.022em}
 .chartbox{position:relative;overflow:hidden;touch-action:pan-y;cursor:crosshair;aspect-ratio:1/1.05;max-height:560px;width:100%;border:0;border-radius:28px;box-shadow:0 14px 40px rgba(0,0,0,.24)}
 .chartbox canvas{display:block;width:100%;height:100%}
 /* ───────── Places sheet ───────── */
-.scrim{position:fixed;inset:0;z-index:40;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:grid;align-items:end;justify-items:center;animation:fade .25s;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));background:rgba(2,4,10,.4)}
+.scrim{position:fixed;inset:0;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);z-index:40;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:grid;align-items:end;justify-items:center;animation:fade .25s;padding:max(8px,var(--sat)) max(8px,var(--sar)) calc(8px + var(--sab)) max(8px,var(--sal));background:rgba(2,4,10,.4)}
 @keyframes fade{from{opacity:0}}
+.sheet.gut{padding-inline:16px}
 .sheet{width:min(100%,460px);max-height:86%;display:flex;flex-direction:column;animation:up .45s var(--ease);border:0;padding-block:18px;background:rgba(34,38,56,.6);backdrop-filter:blur(44px) saturate(1.9);-webkit-backdrop-filter:blur(44px) saturate(1.9);box-shadow:0 30px 80px rgba(0,0,0,.5)}
 @keyframes up{from{transform:translateY(40px);opacity:0}}
-.sheet header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
-.sheet input{width:100%;height:44px;color:var(--ink);font:inherit;border:0;border-radius:999px;padding:0 18px;background:rgba(0,0,0,.22);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.sheet header{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;margin-bottom:12px}
+.sheet input{width:100%;height:44px;color:var(--ink);font:inherit;font-size:16px;border:0;border-radius:999px;padding:0 18px;background:rgba(0,0,0,.22);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
 .sheet input::placeholder{color:var(--ink-3)}
-.sheet .list{overflow-y:auto;margin-top:8px;min-height:120px}
+.sheet .list{overflow-y:auto;margin-top:8px;min-height:0}
 .place{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:11px 4px;border-bottom:1px solid var(--line)}
 .place .orb{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid rgba(255,255,255,.25)}
 .place .l{flex:1;min-width:0;display:grid}
@@ -201,7 +214,7 @@ h2{margin:0;font:700 28px/1.1 var(--display);letter-spacing:-.022em}
 .rm:hover{background:var(--card-2);color:var(--ink)}
 .btn{height:36px;padding:0 14px;border-radius:18px;font-weight:500;font-size:14px;background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);transition:transform .2s var(--ease),background .2s}
 .btn:hover{background:rgba(255,255,255,.16)}
-.toast{position:fixed;z-index:60;left:50%;top:calc(16px + env(safe-area-inset-top,0px));transform:translateX(-50%);max-width:calc(100% - 32px);font-weight:500;font-size:14px;animation:fade .3s;border-radius:999px;background:rgba(40,44,62,.72);color:#fff;backdrop-filter:blur(30px) saturate(1.8);-webkit-backdrop-filter:blur(30px) saturate(1.8);box-shadow:0 12px 34px rgba(0,0,0,.35);padding:11px 18px}
+.toast{position:fixed;z-index:60;left:calc(50% + (var(--sal) - var(--sar))/2);top:calc(16px + env(safe-area-inset-top,0px));transform:translateX(-50%);max-width:calc(100% - 32px - var(--sal) - var(--sar));font-weight:500;font-size:14px;animation:fade .3s;border-radius:999px;background:rgba(40,44,62,.72);color:#fff;backdrop-filter:blur(30px) saturate(1.8);-webkit-backdrop-filter:blur(30px) saturate(1.8);box-shadow:0 12px 34px rgba(0,0,0,.35);padding:11px 18px}
 /* ───────── One pane (phones): the default. The tab bar sits at the bottom, so the full-screen sky lifts its footer above it ───────── */
 .app:not([data-tab=today]):not([data-tab=sky]) .hero{display:none}
 .app:not([data-tab=today]) .pane{padding-top:calc(20px + env(safe-area-inset-top,0px))}
@@ -209,15 +222,15 @@ h2{margin:0;font:700 28px/1.1 var(--display);letter-spacing:-.022em}
 /* ───────── Two panes: foldables, tablets, landscape phones ───────── */
 @media (min-width:700px), (min-aspect-ratio:5/4) and (min-width:560px){
   .app:not([data-tab=today]):not([data-tab=sky]) .hero{display:block}
-  .app[data-tab] .pane{padding-top:calc(78px + env(safe-area-inset-top,0px))}
+  .app[data-tab] .pane{padding-top:calc(78px + var(--sat))}
   .app[data-tab=sky] .hero{--foot:calc(16px + var(--sab,0px))}
   .app:not([data-tab=sky]) .hero{--hr:0px}
-  .app .pane.gut{padding-left:16px}
-  .app{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,46%);grid-template-rows:minmax(0,1fr);overflow:hidden}
+  .app .pane.gut{padding-inline:16px calc(16px + var(--sar))}
+  .app{display:grid;grid-template-columns:minmax(0,1fr) max(330px,calc((100% - var(--sal) - var(--sar)) * .48 + var(--sar)));grid-template-rows:minmax(0,1fr);overflow:hidden}
   .app[data-tab=sky]{grid-template-columns:minmax(0,1fr)}
   .hero{height:100%;min-height:0}
   .pane{height:100%;overflow-y:auto;overscroll-behavior:contain;padding-block:calc(78px + env(safe-area-inset-top,0px)) calc(28px + var(--sab,0px))}
-  .tabs{top:calc(14px + env(safe-area-inset-top,0px));right:max(16px,var(--sar));left:auto;bottom:auto;transform:none;box-shadow:0 8px 30px rgba(0,0,0,.3)}
+  .tabs{top:calc(14px + var(--sat));right:calc(16px + var(--sar));left:auto;bottom:auto;transform:none;box-shadow:0 8px 30px rgba(0,0,0,.3)}
   .tabs button{grid-auto-flow:column;align-items:center;gap:7px;font-size:13px;padding:9px 13px;min-width:0}
   .tabs svg{width:17px;height:17px}
   .tabs span{display:none}
@@ -225,23 +238,139 @@ h2{margin:0;font:700 28px/1.1 var(--display);letter-spacing:-.022em}
   .sheet{border-radius:26px;max-height:min(86%,640px)}
 }
 @media (min-width:1100px){.tabs span{display:inline}}
+@media (min-width:1100px) and (max-width:1239px){.tabs button{padding-inline:8px}}
+@media (min-width:1240px){.app:not([data-tab=all]) .tabs button{padding-inline:9px}}
 /* ───────── Dashboard: laptops and up can show everything at once ───────── */
 @media (min-width:1240px){
   .tabs{--n:5}
   .tabs .wide{display:grid}
-  .app[data-tab=all]{grid-template-columns:minmax(0,1fr) minmax(0,1.45fr)}
-  .app[data-tab=all] .pane{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,.62fr);grid-template-areas:"overview events" "year events";gap:28px 24px;align-content:start}
+  .app[data-tab=all]{--gutter:clamp(18px,1.6vw,28px);grid-template-columns:41.3% minmax(0,1fr)}
+  .app[data-tab=all] .tabs{left:70.65%;right:auto;width:clamp(572px,44.2vw,684px);transform:translateX(-50%);top:calc(var(--gutter) + var(--sat,0px));background:rgba(193,217,255,.16);backdrop-filter:blur(36px) saturate(1.35);-webkit-backdrop-filter:blur(36px) saturate(1.35)}
+  .app[data-tab=all] .tabs button{padding:11px 8px;justify-content:center;font-size:clamp(15px,1.2vw,18px);gap:10px}
+  .app[data-tab=all] .tabs svg{width:20px;height:20px}
+  .app[data-tab=all] .pane.gut{padding:calc(66px + var(--gutter)*2 + var(--sat,0px)) max(var(--gutter),var(--sar)) calc(28px + var(--sab,0px)) var(--gutter)}
+  .app[data-tab=all] .cards{gap:18px}
+  .app[data-tab=all] #overview .cards{grid-template-columns:minmax(0,1fr)}
+  .app[data-tab=all] .card{padding:clamp(20px,1.75vw,30px)}
+  .app[data-tab=all] .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .app[data-tab=all] .stats .v{font-size:clamp(24px,2.1vw,34px);font-weight:400;line-height:1.18}
+  .app[data-tab=all] :is(.card h3,.k){font-size:clamp(12px,1vw,15px)}
+  .app[data-tab=all] .bar{margin-top:20px;height:17px}
+  .app[data-tab=all] .scale{font-size:14px}
+  .app[data-tab=all] .big{font-size:clamp(22px,1.9vw,31px);text-wrap:pretty}
+  .app[data-tab=all] .sub{margin-top:4px;font-size:clamp(14px,1.06vw,17px)}
+  .app[data-tab=all] #cSol .wave{margin-top:6px}
+  .app[data-tab=all] #cSol .wlab{font-size:13px;margin-top:3px}
+  .app[data-tab=all] #cSol p.sub{font-size:14px}
+  .app[data-tab=all] .card h3{margin-bottom:10px}
+  .app[data-tab=all] .daily .vhead{margin-bottom:6px}
+  .app[data-tab=all] .nowline{font-size:15px}
+  .app[data-tab=all] #cMoon .split{margin-top:-17px}
+  .app[data-tab=all] #cLight .stats{row-gap:10px}
+  .app[data-tab=all] .stats .dd{font-size:14px}
+  .app[data-tab=all] .row .l em{font-size:13px}
+  .app[data-tab=all] .mini-foot{padding-bottom:calc(var(--foot) + 4.7cqh);font-size:clamp(16px,3.55cqw,22px)}
+  .app[data-tab=all] #cMoon .stats{margin-top:9px;border-top:1px solid var(--line);padding-top:18px}
+  .app[data-tab=all] #events h2{font-size:clamp(29px,2.55vw,42px);font-weight:600}
+  .app[data-tab=all] #events .row{padding-block:clamp(12px,1vw,18px)}
+  .app[data-tab=all] #events .row :is(.l span,.t){font-size:clamp(16px,1.3vw,21px);font-weight:400}
+  .app[data-tab=all] #events .dot{width:11px;height:11px;box-shadow:0 0 12px color-mix(in srgb,currentColor 60%,transparent)}
+  .app[data-tab=all] .pane{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,.76fr);grid-template-areas:"overview events" "year events";gap:28px 18px;align-content:start}
   .app[data-tab=all] .pane .view{display:block;animation:none}
   #overview{grid-area:overview}#year{grid-area:year}#events{grid-area:events}
 }
-/* Dual-screen and folded postures: put the sky on one segment, content on the other */
+/* Short outer display and split windows. Keep the sky and today's light together. */
+@media (max-width:559px) and (max-height:740px){
+  body{background:var(--p3,#0b1429)}
+  body>.app:not([data-tab=sky]){bottom:calc(76px + var(--sab))}
+  .app:not([data-tab=sky]) .tabs{background-color:rgba(162,192,255,.17)}
+  .app:not([data-tab=sky]) .pane{padding-bottom:12px}
+  .app[data-tab=today] .hero{height:clamp(258px,calc(100dvh - 304px - var(--sab)),430px);min-height:0;--foot:8px}
+  .app[data-tab=today] .hero[data-mode=full]{min-height:390px}
+  .app[data-tab=today] .mini-head{top:max(16px,var(--sat))}
+  .app[data-tab=today] .mini-head div{font-size:clamp(21px,6.3vw,26px)}
+  .app[data-tab=today] #mDur.long{font-size:20px}
+  .app[data-tab=today] .pane{padding-top:10px}
+  .app[data-tab=sky] .hero{min-height:0}
+  .tabs{bottom:calc(8px + var(--sab))}
+  #cLight{padding:14px 18px}
+  #cLight h3{margin-bottom:8px}
+  #cLight .scale{margin-top:5px;font-size:11px}
+  #cLight .stats{margin-top:9px;row-gap:6px}
+  #cLight .stats .v{line-height:1.16}
+  #cLight .dd{font-size:12px}
+}
+@media (min-width:560px) and (max-width:699px) and (min-aspect-ratio:5/4){
+  .app:not([data-tab=sky]){grid-template-columns:minmax(0,1fr) calc((100% - var(--sal) - var(--sar)) * .52 + var(--sar))}
+  .app .pane.gut{padding:calc(70px + var(--sat)) calc(10px + var(--sar)) calc(14px + var(--sab)) 10px}
+  .tabs{top:calc(8px + var(--sat));right:calc(12px + var(--sar))}
+  .card{padding:14px;border-radius:22px}
+  .vhead{flex-wrap:wrap;margin:0 2px 8px}
+  .vhead h2{font-size:23px}
+  .chartbox{aspect-ratio:1.5}
+  #year .vhead{gap:4px}
+  #year .vhead .sub{font-size:12px}
+  #year .k{font-size:10px;letter-spacing:.045em}
+  #year .vhead .sub br{display:none}
+  #year .vhead .sub b{margin-right:5px}
+  .app:not([data-tab=sky]) .hero[data-mode=min] .mini-foot{display:grid;gap:2px;justify-items:start;padding-bottom:calc(10px + var(--sab))}
+}
+/* Give the open display one sky and one independently scrolling set of readings. */
+@media (min-width:600px) and (max-width:699px) and (orientation:portrait), (vertical-viewport-segments:2){
+  .app{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:var(--sky-height,48%) minmax(0,1fr) auto;overflow:hidden}
+  .app[data-tab]:not([data-tab=sky]) .hero{display:block;height:100%;min-height:0;--hr:var(--sar);--foot:12px}
+  .app:not([data-tab=sky]) .mini-head{top:max(28px,var(--sat))}
+  .app:not([data-tab=sky]) .mini-head div{font-size:clamp(25px,6.6cqh,33px)}
+  .app:not([data-tab=sky]) #mDur{font-size:clamp(24px,6.2cqh,31px)}
+  .app:not([data-tab=sky]) .tabs{position:static;transform:none;place-self:center;grid-row:3;margin:10px 0 calc(10px + var(--sab))}
+  .app:not([data-tab=sky]) .pane{grid-row:2;mask-image:linear-gradient(black calc(100% - 10px),transparent);margin-top:var(--fold-gap,0px)}
+  .app[data-tab=sky] .hero{grid-row:1/-1;min-height:0;--foot:calc(90px + var(--sab))}
+  .app[data-tab] .pane.gut{overflow-y:auto;overscroll-behavior:contain;height:auto;min-height:0;padding:14px max(16px,var(--sar)) 16px max(16px,var(--sal))}
+  .tabs{left:calc(50% + (var(--sal) - var(--sar))/2);top:auto;bottom:calc(12px + var(--sab));right:auto;transform:translateX(-50%)}
+  .tabs span{display:inline}
+  .chartbox{aspect-ratio:2.38}
+  .vhead{margin-block:0 10px}
+  #overview .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #cLight .stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+  #cLight .stats .v{font-size:23px}
+}
+@media (min-width:700px) and (max-width:1099px), (min-width:560px) and (min-aspect-ratio:5/4) and (max-width:699px){
+  .tabs button{min-width:44px;min-height:44px;padding:8px}
+  .tabs svg{width:20px;height:20px}
+  .app[data-tab=sky] .mini-head{top:calc(max(80px,14cqh) + var(--sat))}
+  .app[data-tab=sky] .headline{top:calc(82px + var(--sat))}
+  .app[data-tab=sky] .pill span{max-width:23vw}
+}
+@media (min-width:846px) and (max-width:1099px){
+  .tabs{width:min(410px,calc((100vw - var(--sar) - var(--sal)) * .48 - 32px))}
+  .tabs button{grid-auto-flow:row;gap:2px;font-size:11px;padding:5px 0}
+  .tabs span{display:inline}
+  .app[data-tab] .pane{padding-top:calc(88px + var(--sat))}
+  .chartbox{aspect-ratio:1.22}
+}
+/* When available, use actual fold boundaries instead of inferring the posture. */
 @media (horizontal-viewport-segments:2){
-  .app{display:grid;grid-template-columns:env(viewport-segment-width 0 0) minmax(0,1fr);grid-template-rows:minmax(0,1fr);column-gap:calc(env(viewport-segment-left 1 0) - env(viewport-segment-right 0 0));overflow:hidden}
+  .app:not([data-tab=sky]){grid-template-columns:env(viewport-segment-width 0 0) minmax(0,1fr);column-gap:calc(env(viewport-segment-left 1 0) - env(viewport-segment-right 0 0))}
+  .tabs{max-width:calc(env(viewport-segment-width 1 0) - var(--sar) - 32px)}
 }
 @media (vertical-viewport-segments:2){
-  .app{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:env(viewport-segment-height 0 0) minmax(0,1fr);row-gap:calc(env(viewport-segment-top 0 1) - env(viewport-segment-bottom 0 0));overflow:hidden}
-  .app .hero{display:block;height:100%;min-height:0}
-  .pane{overflow-y:auto;height:100%}
+  .app{--sky-height:env(viewport-segment-height 0 0);--fold-gap:calc(env(viewport-segment-top 0 1) - env(viewport-segment-bottom 0 0))}
+}
+@container (max-width:360px){
+  .mini-foot{font-size:13px;gap:6px 10px}
+  .mini-foot #mDate{overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  .hero-foot .v{font-size:15px}
+  .headline{gap:6px}
+  .headline h1{font-size:clamp(23px,9cqw,30px)}
+  .row{gap:8px}
+  .row .l span,.row .t{font-size:15px}
+  .big{font-size:21px}
+}
+@container (max-height:475px){
+  .mini-head{top:calc(24px + var(--sat))}
+  .mini-foot{font-size:13px}
+  .hero-foot .v{font-size:15px}
+  .hint{display:none}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -270,7 +399,7 @@ kbd{display:inline-block;min-width:26px;padding:3px 8px;background:rgba(255,255,
 /* ───────── Liquid glass pass: specular rims, capsule controls, floating sheets ───────── */
 .card,.sheet,.chartbox{position:relative}
 .card::before,.sheet::before,.chartbox::after,.tabs::after,.toast::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;background:linear-gradient(140deg,rgba(255,255,255,.55),rgba(255,255,255,.12) 26%,rgba(255,255,255,.03) 56%,rgba(255,255,255,.3));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
-.tabs{box-shadow:0 14px 40px rgba(0,0,0,.3)}
+.tabs{box-shadow:0 8px 28px rgba(0,6,24,.18)}
 .tabs button svg{transition:transform .25s var(--ease)}
 .tabs button:active svg{transform:scale(.86)}
 .pill,.btn{border-radius:999px;background:rgba(255,255,255,.13);box-shadow:inset 0 1px 0 rgba(255,255,255,.38),inset 0 0 0 1px rgba(255,255,255,.07),0 6px 20px rgba(0,0,0,.14)}
@@ -280,26 +409,21 @@ kbd{display:inline-block;min-width:26px;padding:3px 8px;background:rgba(255,255,
 .sheet{border-radius:34px}
 .sheet .card{backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;background:rgba(255,255,255,.07)}
 .prog,.bar{box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
-/* Side rail: the view switcher lives in the outer display's side column */
-.rail .tabs{left:auto;right:calc((var(--sar) - 54px)/2);top:max(calc(50% - 116px),150px);bottom:auto;transform:none;grid-template-columns:44px;grid-template-rows:repeat(var(--n),44px) 44px;padding:5px;gap:0}
-.rail .tabs button{min-width:0;padding:0;display:grid;place-items:center}
-.rail .tabs span{display:none}
-.rail .tabs .wide{display:none}
-.rail .tabs svg{width:19px;height:19px}
-.rail .tabs::before{left:5px;right:5px;top:5px;bottom:auto;width:auto;height:44px;transform:translateY(calc(var(--i,0)*100%))}
-.rail .app[data-tab=sky] .hero,.rail .hero{--foot:calc(16px + var(--sab,0px))}
-.rail .pane{padding-bottom:calc(28px + var(--sab,0px))}
-.rail .app .pane.gut{padding-top:calc(20px + var(--sat,0px))}
+@media (pointer:coarse){
+  .sheet .btn,.place button,.pill{min-height:44px}
+  .seg button{min-height:38px}
+  .rm{width:40px}
+}
 /* Respect Reduce Transparency and Increase Contrast */
 @media (prefers-reduced-transparency:reduce){
   .tabs,.sheet,.toast,.pill,.btn,.scrim,.pill.back{backdrop-filter:none;-webkit-backdrop-filter:none}
-  .card{background:#1b2133}.tabs{background:#1e2438}.sheet{background:#181d2d}.toast{background:#262c40}
+  .card{background:#1b2133}.tabs,.app:not([data-tab=sky]) .tabs,.app[data-tab=all] .tabs{background:#1e2438;backdrop-filter:none;-webkit-backdrop-filter:none}.sheet{background:#181d2d}.toast{background:#262c40}
   .pill,.btn,.pill.back{background:#2a3148}.scrim{background:rgba(2,4,10,.78)}
 }
 @media (prefers-contrast:more){
   :root{--ink-2:rgba(255,255,255,.9);--ink-3:rgba(255,255,255,.74)}
   .sub,.card h3,.k,.legend,.row .l em,.row .t em,.opts .t{color:rgba(255,255,255,.86)}
-  .row.past{opacity:.72}
+  .row.past{opacity:1}
   .card::before,.sheet::before,.tabs::after,.toast::before{background:rgba(255,255,255,.5)}
 }
 </style>
@@ -344,8 +468,8 @@ kbd{display:inline-block;min-width:26px;padding:3px 8px;background:rgba(255,255,
       <div class="cards">
         <div class="card wide" style="--n:0" id="cLight"></div>
         <div class="card wide" style="--n:1" id="cSol"></div>
-        <div class="card" style="--n:1" id="cPath"></div>
         <div class="card" style="--n:2" id="cMoon"></div>
+        <div class="card" style="--n:3" id="cPath"></div>
         <div class="card" style="--n:3" id="cHours"></div>
         <div class="card" style="--n:4" id="cSeason"></div>
       </div>
@@ -362,8 +486,10 @@ kbd{display:inline-block;min-width:26px;padding:3px 8px;background:rgba(255,255,
     </section>
 
     <section class="view" id="events" role="tabpanel" aria-label="Events">
-      <div class="vhead"><div><div class="k">Solar events</div><h2 id="eDate"></h2></div><button class="btn" data-now hidden>Back to now</button></div>
-      <div class="card" style="--n:2;padding-block:6px"><div class="rows" id="eDay"></div></div>
+      <div class="card daily" style="--n:1">
+        <div class="vhead"><div><div class="k">Solar events</div><h2 id="eDate"></h2></div><button class="btn" data-now hidden>Back to now</button></div>
+        <div class="rows" id="eDay"></div>
+      </div>
       <div class="vhead" style="margin-top:26px"><div><div class="k">Coming up</div><h2>This year</h2></div></div>
       <div class="card" style="--n:3;padding-block:6px"><div class="rows" id="eYear"></div></div>
     </section>
@@ -412,7 +538,6 @@ kbd{display:inline-block;min-width:26px;padding:3px 8px;background:rgba(255,255,
   </div>
 </div>
 <div class="toast" id="toast" hidden role="status"></div>
-<div id="sarProbe" aria-hidden="true" style="position:fixed;top:0;right:0;width:var(--sar);height:0;pointer-events:none;visibility:hidden"></div>
 
 <script>
 (()=>{
@@ -475,14 +600,14 @@ const SKY=[
  [-90,'#03040b','#04050f','#050713','#070a1a','#0a0e24','#8d9bff'],
  [-18,'#03040c','#040611','#060918','#090d22','#0d122c','#8d9bff'],
  [-12,'#050818','#091030','#0f1a44','#18245a','#283268','#9a8fff'],
- [-8,'#0a1230','#142252','#23336f','#4c4280','#8c5273','#b497ff'],
- [-5,'#0c1430','#18264c','#3a3f66','#8a4e60','#c8592e','#d6a2f0'],
- [-2.5,'#101a36','#1f2e52','#4c5068','#b0703c','#e2601a','#ffb38a'],
- [-.5,'#16233e','#2b3c58','#5f6a70','#d99526','#ea6a10','#ffc078'],
- [1.5,'#1b2a46','#34475f','#6f7a78','#e2a52e','#f0780f','#ffd27a'],
- [4,'#213a62','#42618a','#8a9aa0','#ecc468','#f6a030','#ffe0a0'],
- [8,'#27589e','#4f88c4','#9fc0d8','#dfe2c8','#f2d49a','#cfe2ff'],
- [15,'#2a6fd0','#5a9ce6','#96c6f2','#c2def6','#dcecf6','#a8d4ff'],
+ [-8,'#091332','#18285c','#39478a','#67599c','#b8799a','#bdc8ff'],
+ [-5,'#0b1740','#1d3275','#555ca2','#a06d9f','#ec8a78','#d6c6ff'],
+ [-2.5,'#101d4e','#253f91','#806fb2','#e4959b','#ffa66d','#ffd1ae'],
+ [-.5,'#122459','#2e4fa6','#9287ce','#f4ac9f','#ffbe80','#ffe0c4'],
+ [1.5,'#142a69','#355db9','#998fda','#ecadaf','#ffc390','#cbdfff'],
+ [4,'#0e2b79','#3977ee','#869ded','#e3b2c9','#ffd0a1','#c7e2ff'],
+ [8,'#194390','#4d88e0','#90b3eb','#c4cce1','#ffe1b2','#cfe2ff'],
+ [15,'#225cb7','#5294e5','#96c6f2','#c2def6','#dcecf6','#a8d4ff'],
  [40,'#1b5fc8','#3f8ae4','#6eb0f0','#9fcff6','#bee0f8','#9ccbff'],
  [90,'#1857c0','#3b86e2','#6aadee','#9ccdf5','#bbdef7','#9ccbff']]
   .map(r=>[r[0],...r.slice(1).map(h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)))]);
@@ -632,25 +757,45 @@ function season(loc,ts){
 const memo={};const changed=(k,v)=>memo[k]===v?false:(memo[k]=v,true);
 const shown=el=>el.offsetParent!==null;
 const hero=$('hero'),curve=$('curve');
-let geo={W:0,H:0,hy:0,sc:1,xy:[],m:0,xw:0,Y:a=>0};
+let geo={W:0};
 
 function tint(k){if(!changed('tint',String(k)))return;const r=document.documentElement.style,m=(c,f,b)=>rgb(c.map((v,i)=>Math.round(v*f+b[i])));
-  r.setProperty('--accent',rgb(k[5]));r.setProperty('--pane',m(k[0],.2,[5,7,13]));r.setProperty('--p1',m(k[0],.5,[6,8,16]));r.setProperty('--p2',m(k[1],.3,[6,8,16]));r.setProperty('--p3',m(k[2],.1,[5,6,12]));r.setProperty('--orb',rgb(k[4],.2))}
+  r.setProperty('--accent',rgb(k[5]));r.setProperty('--pane',m(k[0],.2,[5,7,13]));r.setProperty('--p1',m(k[0],.48,[9,23,36]));r.setProperty('--p2',m(k[1],.16,[8,17,28]));r.setProperty('--p3',m(k[2],.075,[4,10,25]));r.setProperty('--orb',rgb(k[2],.13))}
 function solarDay(day){if(day.sp===undefined){day.sp='';const yr=new Date(day.wallMid).getUTCFullYear();for(let k=0;k<4;k++)if(getDay(S.loc,seasonPoint(yr,k)).key===day.key)day.sp=SP[k]}return day.sp}
 function heroStatic(day){
   const W=hero.clientWidth,H=hero.clientHeight;if(!W||!H)return;
-  const yr=new Date(day.wallMid).getUTCFullYear(),sol=[1,3].map(k=>({k,d:getDay(S.loc,seasonPoint(yr,k))}));
-  const min=S.min,hy=Math.round(H*(min?.68:.62)),foot=hero.querySelector(min?'.mini-foot':'.hero-foot').offsetHeight,mx=Math.max(day.mx,sol[0].d.mx,sol[1].d.mx),sc=H*(min?.36:.3)/Math.max(mx,24);
-  // Above the horizon the path is true to scale; below it the depth is eased so night becomes a shallow, rounded dip instead of a plunge
-  const D=Math.min(H*.3,Math.max(40,H-hy-foot-12)*1.8),Y=a=>{if(a>=0)return hy-a*sc;const q=-a*sc/D;return hy+D*q/(1+q)},sa=$('safe'),sl=sa.offsetLeft,sw=sa.offsetWidth||W,m=sl+(min?sw*(sw<520?.05:.14):0),xw=sw-2*(m-sl);
-  const xy=day.pts.map((p,i)=>[m+i/96*xw,Y(p.alt)]),dmax=Math.max(8,...xy.map(p=>p[1]-hy));geo={W,H,hy,sc,xy,Y,m,xw};
+  const min=S.min,hy=Math.round(H*(min?.667:.62)),foot=hero.querySelector(min?'.mini-foot':'.hero-foot').offsetHeight;
+  const sa=$('safe'),sl=sa.offsetLeft,sw=sa.offsetWidth||W;
+  // A fixed time scale lets daylight expand and contract naturally. Keep the ruler edge to edge.
+  const inset=min?sw*clamp(.065*sw/H,.055,.14):0,width=sw-2*inset;
+  const X=f=>sl+inset+width*f,timeAt=x=>(x-sl-inset)/width;
+  // Project the sun's vertical component for a smooth crest even when it passes overhead.
+  // Keep the detailed view in degrees, scaled to the local annual maximum.
+  let height;
+  if(min)height=a=>H*.31*sin(a*rad);
+  else{
+    const yr=new Date(day.wallMid).getUTCFullYear();
+    const peak=Math.max(24,day.mx,...[1,3].map(k=>getDay(S.loc,seasonPoint(yr,k)).mx));
+    height=a=>H*.3*a/peak;
+  }
+  const depth=Math.min(H*(min?.125:.3),Math.max(40,H-hy-foot-12)*1.8);
+  const Y=a=>{
+    const h=height(a);
+    if(h>=0)return hy-h;
+    const q=-h/depth;
+    return hy-h/(min?Math.hypot(1,q):1+q);
+  };
+  const xy=day.pts.map((p,i)=>[X(i/96),Y(p.alt)]);
+  // In polar night, begin the fade at the highest point of the submerged path.
+  const fadeStart=Y(Math.min(0,day.mx)),fadeEnd=Math.max(fadeStart+8,...xy.map(p=>p[1]));
+  geo={W,H,hy,xy,Y,X,timeAt};
   hero.style.setProperty('--hy',hy+'px');
   const step=sw<520?6:3;let ticks='';
-  for(let h=1;h<24;h++){const x=m+h/24*xw,big=h%step===0;ticks+=`<line class="tk" x1="${x}" x2="${x}" y1="${hy}" y2="${hy+(big?7:4)}" stroke="rgba(255,255,255,${big?.5:.25})"/>`;if(big)ticks+=`<text class="tk" x="${x}" y="${hy+20}">${hourLbl(h)}</text>`}
-  const fd=min?`<defs>${[['fa',.5],['fb',.95]].map(([id,o])=>`<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="0" y1="${hy}" x2="0" y2="${(hy+dmax*1.04).toFixed(1)}"><stop offset="0" stop-color="#fff" stop-opacity="${o}"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>`).join('')}</defs>`:'';
+  for(let h=1;h<24;h++){const x=X(h/24),big=h%step===0;ticks+=`<line class="tk" x1="${x}" x2="${x}" y1="${hy}" y2="${hy+(big?7:4)}" stroke="rgba(255,255,255,${big?.5:.25})"/>`;if(big)ticks+=`<text class="tk" x="${x}" y="${hy+20}">${hourLbl(h)}</text>`}
+  const fd=min?`<defs>${[['fa',.5],['fb',.95]].map(([id,o])=>`<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="0" y1="${fadeStart}" x2="0" y2="${fadeEnd}"><stop offset="0" stop-color="#fff" stop-opacity="${o}"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>`).join('')}</defs>`:'';
   curve.setAttribute('viewBox',`0 0 ${W} ${H}`);
   curve.innerHTML=`${fd}<path d="M${xy.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L')}" fill="none" stroke="${min?'url(#fa)':'rgba(255,255,255,.36)'}" stroke-width="1.3" stroke-linecap="round"/>
-  <path id="past" fill="none" stroke="${min?'url(#fb)':'rgba(255,255,255,.92)'}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="past" fill="none" stroke="${min?'url(#fb)':'rgba(255,255,255,.92)'}" stroke-width="${min?1.35:1.8}" stroke-linecap="round" stroke-linejoin="round"/>
   <line class="tk" x1="0" x2="${W}" y1="${hy}" y2="${hy}" stroke="rgba(255,255,255,.28)"/>${ticks}
   <line id="drop" class="tk" stroke="rgba(255,255,255,.35)" stroke-dasharray="2 4"/>
   <circle id="sun" r="${min?3:6}" fill="${min?'rgba(255,255,255,.7)':'#0a0c14'}" stroke="${min?'none':'rgba(255,255,255,.75)'}" stroke-width="1.5"/>`;
@@ -664,21 +809,21 @@ function drawStars(W,h){
 function renderHero(day,ts){
   const loc=S.loc;
   if(changed('heroS',day.key+hero.clientWidth+'x'+hero.clientHeight+S.min+'|'+$('safe').offsetLeft+'/'+$('safe').offsetWidth))heroStatic(day);
-  const{W,hy,sc,xy}=geo;if(!W)return;
+  const{W,hy,xy}=geo;if(!W)return;
   const f=clamp((ts-day.start)/DAY,0,1),pos=sunPos(ts,loc.lat,loc.lng),rising=sunPos(ts+6e4,loc.lat,loc.lng).alt>pos.alt;
-  const sx=geo.m+f*geo.xw,sy=geo.Y(pos.alt),n=Math.floor(f*96);
+  const sx=geo.X(f),sy=geo.Y(pos.alt),n=Math.floor(f*96);
   $('past').setAttribute('d','M'+xy.slice(0,n+1).map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L')+`L${sx.toFixed(1)} ${sy.toFixed(1)}`);
   const a=pos.alt,up=a>-.833,sun=$('sun'),drop=$('drop'),st=hero.style,set=(k,v)=>st.setProperty(k,v);
-  const low=clamp(1-a/12,0,1),ds=clamp(Math.min(W,geo.H)*.04,18,30)*(1+.35*low);
+  const low=clamp(1-a/12,0,1),ds=clamp(Math.min(W,geo.H)*.04,18,30)*(1+.12*low);
   sun.setAttribute('cx',sx);sun.setAttribute('cy',sy);sun.setAttribute('opacity',up?0:1);
   drop.setAttribute('x1',sx);drop.setAttribute('x2',sx);drop.setAttribute('y1',up?Math.min(hy,sy+ds/2+4):Math.max(hy,sy-9));drop.setAttribute('y2',hy);
   const[top,upr,mid,lo,hor,acc]=sky(a),[d0,d1,d2]=interp(SUN,a),edge=clamp(1-Math.abs(a+.5)/9,0,1),refl=clamp(1-Math.abs(a-1)/9,0,1);
-  set('--s-top',rgb(top));set('--s-up',rgb(upr));set('--s-mid',rgb(mid));set('--s-low',rgb(lo));set('--venus',rgb([228,140,178],(clamp(1-Math.abs(a+2)/5,0,1)*.14).toFixed(3)));set('--s-hor',rgb(hor));set('--g-top',rgb(hor.map(v=>Math.round(v*.2))));
+  set('--s-top',rgb(top));set('--s-up',rgb(upr));set('--s-mid',rgb(mid));set('--s-low',rgb(lo));set('--venus',rgb([228,140,178],(clamp(1-Math.abs(a+2)/5,0,1)*.14).toFixed(3)));set('--s-hor',rgb(hor));set('--g-top',rgb(hor.map((v,i)=>Math.round(v*.085+[8,13,35][i]))));
   set('--sx',sx+'px');set('--sy',sy+'px');set('--ds',ds.toFixed(1)+'px');set('--sq',(1-.12*clamp(1-a/3,0,1)).toFixed(3));
   set('--d0',rgb(d0));set('--d1',rgb(d1));set('--d2',rgb(d2));set('--d3',rgb(d2,.5));set('--disc-a',clamp((a+2.6)/1.2,0,1));
-  const sat=(c,t)=>c.map((v,i)=>Math.round(v+(t[i]-v)*low));set('--glow0',rgb(sat(d0,[255,206,84]),.95));set('--glow',rgb(sat(d1,[255,160,16]),(.55+.3*low).toFixed(2)));set('--gr',Math.round(40+20*(1-low))+'%');set('--glow2',rgb(sat(d2,[250,104,10]),(.3+.16*low).toFixed(2)));set('--glow-a',clamp((a+6)/6,0,1));
-  set('--hglow',rgb([255,198,86],(edge*.9).toFixed(3)));set('--hglow2',rgb([244,98,20],(edge*.72).toFixed(3)));set('--gsq',(1-.42*low).toFixed(2));
-  set('--refl',rgb(d1,(refl*.2).toFixed(3)));set('--refl2',rgb(d2,(refl*.14).toFixed(3)));
+  const sat=(c,t)=>c.map((v,i)=>Math.round(v+(t[i]-v)*low));set('--glow0',rgb(sat(d0,[255,206,84]),.95));set('--glow',rgb(sat(d1,[255,209,102]),(.52+.22*low).toFixed(2)));set('--gr',Math.round(31+24*(1-low))+'%');set('--glow2',rgb(sat(d2,[255,174,90]),(.2+.12*low).toFixed(2)));set('--glow-a',clamp((a+6)/6,0,1));
+  set('--hglow',rgb([255,198,86],(edge*.65).toFixed(3)));set('--hglow2',rgb([244,98,20],(edge*.42).toFixed(3)));set('--gsq',(1-.26*low).toFixed(2));
+  set('--refl',rgb(d1,(refl*.34).toFixed(3)));set('--refl2',rgb(d2,(refl*.14).toFixed(3)));
   if(changed('sunOn',(a>-2.7)+'|'+(a>-6.2))){hero.dataset.disc=a>-2.7?1:0;hero.dataset.glow=a>-6.2?1:0}
   set('--stars',clamp((-a-5)/9,0,1));if(changed('starsOn',a<-5))hero.dataset.stars=a<-5?1:0;set('--haze',rgb(hor.map((v,i)=>Math.round(v+([255,92,22][i]-v)*edge)),(.5+.4*edge).toFixed(2)));set('--haze2',rgb(hor.map(v=>Math.round(v*.28)),.9));
   tint([top,upr,mid,lo,hor,acc]);
@@ -687,10 +832,10 @@ function renderHero(day,ts){
   const big=e=>e.k==='sunrise'||e.k==='sunset',nowEv=all.find(e=>big(e)&&ts>=e.ts-6e4&&ts<=e.ts+15e4)||all.find(e=>Math.abs(ts-e.ts)<=45e3),nx=all.find(e=>e.ts>ts&&e!==nowEv);
   const[p1,p2]=nowEv?[nowEv.label,'']:phaseName(pos.alt,rising);
   if(changed('ph',p1+p2))$('hPhase').innerHTML=esc(p1)+(p2?' <i>'+esc(p2)+'</i>':'');
-  if(changed('hd',Math.floor(ts/6e4)+loc.id+(S.view==null))){$('hDate').innerHTML=dShort(ts,loc.tz)+' · '+tH(ts,loc.tz)+(solarDay(day)?' · '+solarDay(day):'');$('mDate').innerHTML=S.view==null?fmt(loc.tz,'L',{weekday:'long',day:'numeric',month:'long'}).format(ts):dShort(ts,loc.tz)+' · '+tH(ts,loc.tz)}
+  if(changed('hd',Math.floor(ts/6e4)+loc.id+(S.view==null))){$('hDate').innerHTML=dShort(ts,loc.tz)+' · '+tH(ts,loc.tz)+(solarDay(day)?' · '+solarDay(day):'');$('mDate').innerHTML=S.view==null?fmt(loc.tz,'L',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(ts):dShort(ts,loc.tz)+' · '+tH(ts,loc.tz)}
   const idle=day.noonAlt>0?'The sun stays up all day':'The sun stays down all day',soon=nx?`${esc(nx.label)} in <b>${dur(nx.ts-ts)}</b>`:'';
   const nt=nowEv?'Happening now'+(soon?' · '+soon:''):soon||idle;
-  if(changed('nx',nt)){$('hNext').innerHTML=nt;const live=S.view==null&&!S.anim&&!S.scrub&&!reduced,put=(id,t)=>{const el=$(id),was=el.textContent;if(was===t)return;el.textContent=t;if(live&&t&&was)el.animate([{opacity:0,transform:'translateY(.2em)',filter:'blur(3px)'},{opacity:1,transform:'none',filter:'none'}],{duration:440,easing:'cubic-bezier(.2,.8,.2,1)'})};
+  if(changed('nx',nt)){$('hNext').innerHTML=nt;const live=S.view==null&&!S.anim&&!S.scrub&&!reduced,put=(id,t)=>{const el=$(id),was=el.textContent;if(was===t)return;el.textContent=t;if(id==='mDur')el.classList.toggle('long',t.length>12);if(live&&t&&was)el.animate([{opacity:0,transform:'translateY(.2em)',filter:'blur(3px)'},{opacity:1,transform:'none',filter:'none'}],{duration:440,easing:'cubic-bezier(.2,.8,.2,1)'})};
     put('mEv',nowEv?nowEv.label:nx?nx.label:(day.noonAlt>0?'Midnight sun':'Polar night'));put('mIn',nowEv?'now':nx?'in':'');put('mDur',nowEv||!nx?'':durL(nx.ts-ts))}
   const t=day.t,left=t.sunrise==null?(day.len?1:0):clamp((t.sunset-ts)/(t.sunset-t.sunrise),0,1),pct=Math.round(left*100);
   if(changed('rg',pct)){$('ringFg').style.strokeDashoffset=100-pct;$('ringTxt').textContent=pct+'% left'}
@@ -703,11 +848,13 @@ function renderHero(day,ts){
 function glyph(f,size){const r=size/2-1,a=clamp(f,0,1)*PI,x=(r*sin(a)).toFixed(2),y=(-r*cos(a)).toFixed(2);
   return`<svg width="${size}" height="${size}" viewBox="${-size/2} ${-size/2} ${size} ${size}" aria-hidden="true"><circle r="${r}" fill="#171a3d" stroke="rgba(255,255,255,.28)"/>${f>=.999?`<circle r="${r}" fill="#ffd166"/>`:f<=.001?'':`<path d="M0 0L${-x} ${y}A${r} ${r} 0 ${f>.5?1:0} 1 ${x} ${y}Z" fill="#ffd166"/>`}</svg>`}
 const DIR=['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'];
+// A small embedded texture keeps the phase display available offline.
+const lunarSurface='data:image/jpeg;base64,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';
 function moonSVG(ph,south,size){
   const r=size/2-2,k=ph<.5?ph:1-ph,rx=Math.abs(cos(2*PI*k))*r,flip=(ph>.5)!==south;
-  return`<svg width="${size}" height="${size}" viewBox="${-size/2} ${-size/2} ${size} ${size}" aria-hidden="true"><defs><radialGradient id="mg" cx=".4" cy=".35"><stop offset="0" stop-color="#fffdf4"/><stop offset="1" stop-color="#c9cbd6"/></radialGradient></defs><circle r="${r}" fill="#1c2030" stroke="rgba(255,255,255,.14)"/><path transform="scale(${flip?-1:1},1)" d="M0 ${-r}A${r} ${r} 0 0 1 0 ${r}A${rx.toFixed(2)} ${r} 0 0 ${k<.25?0:1} 0 ${-r}Z" fill="url(#mg)"/></svg>`;
+  return`<svg width="${size}" height="${size}" viewBox="${-size/2} ${-size/2} ${size} ${size}" aria-hidden="true"><defs><clipPath id="limb"><circle r="${r}"/></clipPath><radialGradient id="mg"><stop stop-color="#fffdf5"/><stop offset="1" stop-color="#ffdea7"/></radialGradient></defs><circle r="${r}" fill="#18243d"/><path transform="scale(${flip?-1:1},1)" d="M0 ${-r}A${r} ${r} 0 0 1 0 ${r}A${rx.toFixed(2)} ${r} 0 0 ${k<.25?0:1} 0 ${-r}Z" fill="url(#mg)" style="filter:drop-shadow(0 0 1.8px #ffc98199)"/><image href="${lunarSurface}" x="${-r}" y="${-r}" width="${2*r}" height="${2*r}" clip-path="url(#limb)" transform="rotate(${south?180:0})" opacity=".34" style="mix-blend-mode:soft-light"/></svg>`;
 }
-const moonName=p=>p<.03||p>.97?'New Moon':p<.22?'Waxing Crescent':p<.28?'First Quarter':p<.47?'Waxing Gibbous':p<.53?'Full Moon':p<.72?'Waning Gibbous':p<.78?'Last Quarter':'Waning Crescent';
+const moonName=p=>p<.03||p>.97?'New moon':p<.22?'Waxing crescent':p<.28?'First quarter':p<.47?'Waxing gibbous':p<.53?'Full moon':p<.72?'Waning gibbous':p<.78?'Last quarter':'Waning crescent';
 function moonTimes(day,loc){
   if(day.moon)return day.moon;let rise=null,set=null,prev=moonAlt(day.start,loc.lat,loc.lng)-.125;
   for(let i=1;i<=144;i++){const ts=day.start+i*6e5,a=moonAlt(ts,loc.lat,loc.lng)-.125;if(prev<0&&a>=0&&rise==null)rise=ts-6e5*a/(a-prev);if(prev>=0&&a<0&&set==null)set=ts-6e5*a/(a-prev);prev=a}
@@ -719,7 +866,7 @@ function renderOverview(day,ts){
     let stops=[],last=null;day.pts.forEach((p,i)=>{const c=C[bandOf(p.alt)],x=(Math.max(0,i-.5)/96*100).toFixed(2);if(c!==last){if(last)stops.push(`${last} ${x}%`);stops.push(`${c} ${x}%`);last=c}});stops.push(last+' 100%');
     const d=day.len-day.prev;
     $('cLight').innerHTML=`<h3>Light today</h3><div class="bar" style="background:linear-gradient(90deg,${stops.join(',')})"><i id="barNow"></i></div>
-    <div class="scale"><span>${hourLbl(0)}</span><span>${hourLbl(6)}</span><span>${hourLbl(12)}</span><span>${hourLbl(18)}</span><span>${hourLbl(0)}</span></div>
+    <div class="scale"><span>${hourLbl(0)}</span><span>${hourLbl(6)}</span><span>${hourLbl(12)}</span><span>${hourLbl(18)}</span><span>${hourLbl(24)}</span></div>
     <div class="stats"><div><span class="k">Sunrise</span><span class="v">${tH(t.sunrise,tz)}</span></div><div><span class="k">Solar noon</span><span class="v">${tH(t.noon,tz)}</span></div><div><span class="k">Sunset</span><span class="v">${tH(t.sunset,tz)}</span></div><div><span class="k">Daylight</span><span class="v">${durS(day.len)}</span><span class="dd ${d<0?'down':'up'}">${delta(d)} vs yesterday</span></div></div>`;
     const row=(c,l,a,b)=>a==null||b==null?'':`<div><span><i style="background:var(${c})"></i>${l}</span><b>${tH(a,tz)} – ${tH(b,tz)}</b></div>`;
     $('cHours').innerHTML=`<h3>Photographer's light</h3><div class="mini">${row('--blue','Morning blue hour',t.dawn,t.blueEnd)}${row('--gold','Morning golden hour',t.sunrise,t.goldenEnd)}${row('--gold','Evening golden hour',t.golden,t.sunset)}${row('--blue','Evening blue hour',t.blueStart,t.dusk)}</div>`||'';
@@ -732,13 +879,13 @@ function renderOverview(day,ts){
     const idx=w=>clamp(Math.round((w-tb[0].w)/DAY),0,N-1),iJ=idx(getDay(loc,seasonPoint(yr,1)).wallMid),iD=idx(getDay(loc,seasonPoint(yr,3)).wallMid),iT=idx(day.wallMid);
     const px=i=>(i/(N-1)*100).toFixed(2),lo=Math.min(...tb.map(d=>d.len)),span=Math.max(...tb.map(d=>d.len))-lo||1,py=l=>52-(l-lo)/span*44;let line='';for(let i=0;i<N;i+=3)line+=(line?'L':'M')+px(i)+' '+py(tb[i].len).toFixed(1);line+='L100 '+py(tb[N-1].len).toFixed(1);
     const dot=(i,c,now)=>`<i style="left:${px(i)}%;top:${(py(tb[i].len)/60*100).toFixed(1)}%;background:${c}"${now?' class="now"':''}></i>`;
-    const cmp=i=>{const df=day.len-tb[i].len;return Math.abs(df)<6e4?'the same daylight as':dur(Math.abs(df))+(df>0?' more':' less')+' daylight than'};
+    const cmp=i=>{const df=day.len-tb[i].len;return Math.abs(df)<6e4?'Same as':dur(Math.abs(df))+(df>0?' more than':' less than')};
     const lab=i=>dMed(tb[i].start+DAY/2,tz)+' · '+durS(tb[i].len);
     $('cSol').innerHTML=`<h3>Solstices</h3><div class="big">${SP[nxt.k]} <i>${inDays(nd).toLowerCase()}</i></div>
-    <div class="sub">${dShort(nxt.d.start+DAY/2,tz)} · the ${(nxt.k===1)===north?'longest':'shortest'} day of the year, ${durS(nxt.d.len)} of daylight</div>
+    <div class="sub">${dShort(nxt.d.start+DAY/2,tz)} · ${(nxt.k===1)===north?'Longest':'Shortest'} day · ${durS(nxt.d.len)}</div>
     <div class="wave"><svg viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="wg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgba(255,209,102,.38)"/><stop offset="1" stop-color="rgba(255,209,102,0)"/></linearGradient></defs><path d="${line}L100 60L0 60Z" fill="url(#wg)"/><path d="${line}" fill="none" stroke="#ffd166" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>${dot(iJ,'var(--gold)')}${dot(iD,'var(--violet)')}${dot(iT,'#fff',1)}</div>
     <div class="wlab"><span style="left:${px(iJ)}%">${lab(iJ)}</span><span class="r">${lab(iD)}</span></div>
-    <p class="sub" style="margin:12px 0 0">This day has ${cmp(iD)} the December solstice and ${cmp(iJ)} the June solstice.</p>`;}
+    <p class="sub" style="margin:8px 0 0">${cmp(iD)} ${dMed(tb[iD].start+DAY/2,tz)} · ${cmp(iJ)} ${dMed(tb[iJ].start+DAY/2,tz)}</p>`;}
     const se=season(loc,ts),d2=day.len-day.prev;
     $('cSeason').innerHTML=`<h3>Season</h3><div class="big">${se.name}</div><div class="sub">${se.next} begins ${inDays(se.days)}</div><div class="prog"><i style="width:${(se.p*100).toFixed(1)}%"></i></div>
     <p class="sub" style="margin:14px 0 0">${Math.abs(d2)>4*HR?'The sun is crossing between polar day and night.':Math.abs(d2)<1500?'Day length is barely changing.':`Days are getting ${d2>0?'longer':'shorter'} by ${delta(d2).slice(1)} a day.`}</p>`;
@@ -867,7 +1014,7 @@ hero.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;dra
 hero.addEventListener('pointermove',e=>{if(!drag)return;if(!drag.on){const dx=Math.abs(e.clientX-drag.x),dy=Math.abs(e.clientY-drag.y);if(dx>8&&dx>dy){drag.on=true;S.scrub=true;try{hero.setPointerCapture(drag.id)}catch(_){}}else if(dy>10){drag=null;return}}if(drag.on)scrubTo(e)});
 const endDrag=e=>{if(!drag)return;if(!drag.on&&e.type==='pointerup'&&Math.abs(e.clientX-drag.x)<8)scrubTo(e);drag=null;S.scrub=false;schedule()};
 hero.addEventListener('pointerup',endDrag);hero.addEventListener('pointercancel',endDrag);
-function scrubTo(e){const r=hero.getBoundingClientRect(),day=getDay(S.loc,T());$('hint').classList.add('off');setView(day.start+clamp((e.clientX-r.left-(geo.m||0))/(geo.xw||r.width),0,.9999)*DAY)}
+function scrubTo(e){const r=hero.getBoundingClientRect(),day=getDay(S.loc,T());$('hint').classList.add('off');setView(day.start+clamp(geo.timeAt(e.clientX-r.left),0,.9999)*DAY)}
 document.addEventListener('click',e=>{if(e.target.closest('#backBtn,[data-now]'))travel(null,1100);const g=e.target.closest('[data-go]');if(g)travel(+g.dataset.go+(T()-getDay(S.loc,T()).start),1300)});
 
 let cdrag=false;
@@ -931,9 +1078,8 @@ addEventListener('appinstalled',()=>{instEv=null;$('instBtn').hidden=true});
 $('instBtn').addEventListener('click',async()=>{if(!instEv)return;instEv.prompt();try{await instEv.userChoice}catch(e){}instEv=null;$('instBtn').hidden=true});
 
 /* ───────── Boot ───────── */
-const railCheck=()=>{const on=$('sarProbe').offsetWidth>=56&&Math.min(innerWidth,innerHeight)<600;if(document.documentElement.classList.contains('rail')!==on){document.documentElement.classList.toggle('rail',on);schedule()}};
-railCheck();addEventListener('resize',railCheck);
-new ResizeObserver(schedule).observe(hero);new ResizeObserver(schedule).observe(box);
+const layoutObserver=new ResizeObserver(schedule);
+for(const el of [hero,$('safe'),box])layoutObserver.observe(el);
 setInterval(()=>{if(S.view==null&&!S.anim&&!document.hidden)render()},1000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)schedule()});
 setMode(S.min,true);
