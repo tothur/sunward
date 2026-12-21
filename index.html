@@ -218,7 +218,7 @@ h2{margin:0;font:700 28px/1.1 var(--display);letter-spacing:-.022em}
 /* ───────── One pane (phones): the default. The tab bar sits at the bottom, so the full-screen sky lifts its footer above it ───────── */
 .app:not([data-tab=today]):not([data-tab=sky]) .hero{display:none}
 .app:not([data-tab=today]) .pane{padding-top:calc(20px + env(safe-area-inset-top,0px))}
-.app[data-tab=sky] .hero{--foot:calc(92px + env(safe-area-inset-bottom,0px))}
+.app[data-tab=sky] .hero{--foot:calc(92px + var(--sab))}
 /* ───────── Two panes: foldables, tablets, landscape phones ───────── */
 @media (min-width:700px), (min-aspect-ratio:5/4) and (min-width:560px){
   .app:not([data-tab=today]):not([data-tab=sky]) .hero{display:block}
@@ -360,24 +360,35 @@ h2{margin:0;font:700 28px/1.1 var(--display);letter-spacing:-.022em}
 @media (vertical-viewport-segments:2){
   .app{--sky-height:env(viewport-segment-height 0 0);--fold-gap:calc(env(viewport-segment-top 0 1) - env(viewport-segment-bottom 0 0))}
 }
+#insets{position:fixed;visibility:hidden;pointer-events:none;padding:var(--sat) var(--sar) var(--sab) var(--sal)}
 /* iPhone Duo, unfolded. iOS reports no segments, so placeHinge() measures the crease and nothing important sits across it. */
+/* The installed app also paints under the status rail. Add margins to that inset instead of absorbing them, so both sides match. */
+:root[data-duo] .hero .gut{padding-left:calc(16px + var(--hl));padding-right:calc(16px + var(--hr))}
+:root[data-duo] .mini-head{padding-inline:calc(12px + var(--hl)) calc(12px + var(--hr))}
+:root[data-duo] .scrim{padding-left:calc(8px + var(--sal));padding-right:calc(8px + var(--sar))}
+@media (max-width:559px){:root[data-duo] .app .pane.gut{padding-left:calc(16px + var(--sal));padding-right:calc(16px + var(--sar))}}
+/* iOS can keep the previous orientation's height after a rotation or fold; use the display's own. */
+:root[data-full] body{height:var(--app-h)}
+:root[data-full] .scrim,:root[data-full][data-hinge=x] body>.app{bottom:auto;height:var(--app-h)}
+:root[data-hinge=x] .hero .mini-foot{padding-inline:calc(16px + var(--hl)) calc(16px + var(--hr))}
 :root[data-hinge=x] body{background:var(--p3,#050506)}
 :root[data-hinge=x] .app:not([data-tab=sky]){grid-template-columns:var(--hinge) minmax(0,1fr)}
 :root[data-hinge=x] .tabs{width:calc(100vw - var(--hinge) - var(--sar) - 32px)}
-:root[data-hinge=x] .app[data-tab=sky] :is(.mini-head,.hint){right:auto;width:var(--hinge)}
+:root[data-hinge=x] .app[data-tab=sky] :is(.mini-head,.hint){right:auto;width:var(--hinge);padding-right:12px}
 :root[data-hinge=x] .app[data-tab=sky] .mini-head{top:calc(max(11.5cqh,72px) + var(--sat))}
 :root[data-hinge=x] .app[data-tab=sky] .back{left:calc(var(--hinge)/2)}
-:root[data-hinge=x] .app[data-tab=sky] .hero-foot{grid-template-columns:calc(var(--hinge)/2 - max(16px,var(--sal)) - 10px) auto 1fr}
+:root[data-hinge=x] .app[data-tab=sky] .hero-foot{grid-template-columns:calc(var(--hinge)/2 - var(--sal) - 26px) auto 1fr}
 :root[data-hinge=x] .app[data-tab=sky] .hero-foot div:nth-child(2){transform:translateX(-50%)}
 :root[data-hinge=x] .scrim{justify-items:end;padding-right:calc(16px + var(--sar))}
 :root[data-hinge=x] .sheet{width:min(460px,calc(100vw - var(--hinge) - var(--sar) - 32px))}
 :root[data-hinge=y]{--sky-height:var(--hinge)}
+:root[data-hinge=y] .app:not([data-tab=sky]) .mini-head{top:max(28px,calc(var(--sat) + 14px))}
 :root[data-hinge=y] .app:not([data-tab=sky]) .headline{top:calc(68px + var(--sat))}
 /* Each sheet opens on the half its button is on; Places also stays clear of the keyboard there. */
 :root[data-hinge=y] #scrim{align-items:start}
 :root[data-hinge=y] #scrim .sheet{max-height:calc(var(--hinge) - max(8px,var(--sat)) - 12px)}
 :root[data-hinge=y] #keys{align-items:end}
-:root[data-hinge=y] #keys .sheet{max-height:calc(100dvh - var(--hinge) - var(--sab) - 20px)}
+:root[data-hinge=y] #keys .sheet{max-height:calc(var(--app-h,100dvh) - var(--hinge) - var(--sab) - 20px)}
 @container (max-width:360px){
   .mini-foot{font-size:13px;gap:6px 10px}
   .mini-foot #mDate{overflow:hidden;text-overflow:ellipsis;max-width:100%}
@@ -559,6 +570,7 @@ kbd{display:inline-block;min-width:26px;padding:3px 8px;background:rgba(255,255,
     </div>
   </div>
 </div>
+<div id="insets" aria-hidden="true"></div>
 <div class="toast" id="toast" hidden role="status"></div>
 
 <script>
@@ -800,7 +812,8 @@ function heroStatic(day){
     const peak=Math.max(24,day.mx,...[1,3].map(k=>getDay(S.loc,seasonPoint(yr,k)).mx));
     height=a=>H*.3*a/peak;
   }
-  const depth=Math.min(H*(min?.125:.3),Math.max(40,H-hy-foot-12)*1.8);
+  // The minimal curve flattens out at this depth, so keep it, and the sun on it, clear of the footer text.
+  const room=H-hy-foot-12,depth=min?Math.min(H*.125,Math.max(24,room)):Math.min(H*.3,Math.max(40,room)*1.8);
   const Y=a=>{
     const h=height(a);
     if(h>=0)return hy-h;
@@ -989,12 +1002,18 @@ function renderYear(day,ts){
 /* iPhone Duo hinge: always the middle of the unfolded display. The outer size covers that whole display; the page loses
    a status rail on its right in landscape, or the status strip and any browser bars above it in portrait. */
 const segmentsMQ=matchMedia('(horizontal-viewport-segments:2), (vertical-viewport-segments:2)');
+const installed=navigator.standalone===true||matchMedia('(display-mode:standalone)').matches;
+const safe=k=>parseFloat(getComputedStyle($('insets'))['padding'+k])||0;
 function placeHinge(){
-  const w=outerWidth,h=outerHeight,long=Math.max(w,h),short=Math.min(w,h),root=document.documentElement;
-  const duo=navigator.maxTouchPoints>0&&!segmentsMQ.matches&&long>=930&&long<=970&&short>=650&&short<=690;
-  const axis=!duo?'':w>h?'x':'y',at=axis==='x'?w/2:h/2-(h-document.body.clientHeight);
-  if(!changed('hinge',axis+at))return;
-  if(axis){root.dataset.hinge=axis;root.style.setProperty('--hinge',at+'px')}else{delete root.dataset.hinge;root.style.removeProperty('--hinge')}
+  const w=outerWidth,h=outerHeight,long=Math.max(w,h),short=Math.min(w,h),root=document.documentElement,near=(v,t)=>Math.abs(v-t)<=20;
+  const duo=!(navigator.maxTouchPoints>0)||segmentsMQ.matches?'':near(long,951)&&near(short,669)?'open':near(long,678)&&near(short,466)?'closed':'';
+  const axis=duo!=='open'?'':w>h?'x':'y';
+  // Insets beside or above the page mean it covers the whole display, so its true height is the display's.
+  const full=duo&&(safe('Top')||safe('Left')||safe('Right')||(installed&&axis!=='y'));
+  const at=axis==='x'?w/2:h/2-(full?0:h-document.body.clientHeight);
+  if(!changed('hinge',[duo,axis,axis&&at,full?h:0].join()))return;
+  const put=(k,v,name,val)=>{if(v){root.dataset[k]=v;if(name)root.style.setProperty(name,val+'px')}else{delete root.dataset[k];if(name)root.style.removeProperty(name)}};
+  put('duo',duo);put('hinge',axis,'--hinge',at);put('full',full?'1':'','--app-h',h);
 }
 function render(){
   placeHinge();
