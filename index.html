@@ -199,7 +199,7 @@ h2{margin:0;font:700 28px/1.1 var(--display);letter-spacing:-.022em}
 .sheet{width:min(100%,460px);max-height:86%;display:flex;flex-direction:column;animation:up .45s var(--ease);border:0;padding-block:18px;background:rgba(34,38,56,.6);backdrop-filter:blur(44px) saturate(1.9);-webkit-backdrop-filter:blur(44px) saturate(1.9);box-shadow:0 30px 80px rgba(0,0,0,.5)}
 @keyframes up{from{transform:translateY(40px);opacity:0}}
 .sheet header{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;margin-bottom:12px}
-.sheet input{width:100%;height:44px;color:var(--ink);font:inherit;font-size:16px;border:0;border-radius:999px;padding:0 18px;background:rgba(0,0,0,.22);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.sheet input{flex:none;width:100%;height:44px;color:var(--ink);font:inherit;font-size:16px;border:0;border-radius:999px;padding:0 18px;background:rgba(0,0,0,.22);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
 .sheet input::placeholder{color:var(--ink-3)}
 .sheet .list{overflow-y:auto;margin-top:8px;min-height:0}
 .place{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:11px 4px;border-bottom:1px solid var(--line)}
@@ -360,6 +360,24 @@ h2{margin:0;font:700 28px/1.1 var(--display);letter-spacing:-.022em}
 @media (vertical-viewport-segments:2){
   .app{--sky-height:env(viewport-segment-height 0 0);--fold-gap:calc(env(viewport-segment-top 0 1) - env(viewport-segment-bottom 0 0))}
 }
+/* iPhone Duo, unfolded. iOS reports no segments, so placeHinge() measures the crease and nothing important sits across it. */
+:root[data-hinge=x] body{background:var(--p3,#050506)}
+:root[data-hinge=x] .app:not([data-tab=sky]){grid-template-columns:var(--hinge) minmax(0,1fr)}
+:root[data-hinge=x] .tabs{width:calc(100vw - var(--hinge) - var(--sar) - 32px)}
+:root[data-hinge=x] .app[data-tab=sky] :is(.mini-head,.hint){right:auto;width:var(--hinge)}
+:root[data-hinge=x] .app[data-tab=sky] .mini-head{top:calc(max(11.5cqh,72px) + var(--sat))}
+:root[data-hinge=x] .app[data-tab=sky] .back{left:calc(var(--hinge)/2)}
+:root[data-hinge=x] .app[data-tab=sky] .hero-foot{grid-template-columns:calc(var(--hinge)/2 - max(16px,var(--sal)) - 10px) auto 1fr}
+:root[data-hinge=x] .app[data-tab=sky] .hero-foot div:nth-child(2){transform:translateX(-50%)}
+:root[data-hinge=x] .scrim{justify-items:end;padding-right:calc(16px + var(--sar))}
+:root[data-hinge=x] .sheet{width:min(460px,calc(100vw - var(--hinge) - var(--sar) - 32px))}
+:root[data-hinge=y]{--sky-height:var(--hinge)}
+:root[data-hinge=y] .app:not([data-tab=sky]) .headline{top:calc(68px + var(--sat))}
+/* Each sheet opens on the half its button is on; Places also stays clear of the keyboard there. */
+:root[data-hinge=y] #scrim{align-items:start}
+:root[data-hinge=y] #scrim .sheet{max-height:calc(var(--hinge) - max(8px,var(--sat)) - 12px)}
+:root[data-hinge=y] #keys{align-items:end}
+:root[data-hinge=y] #keys .sheet{max-height:calc(100dvh - var(--hinge) - var(--sab) - 20px)}
 @container (max-width:360px){
   .mini-foot{font-size:13px;gap:6px 10px}
   .mini-foot #mDate{overflow:hidden;text-overflow:ellipsis;max-width:100%}
@@ -928,7 +946,7 @@ function renderYear(day,ts){
   const sel=clamp(Math.round((day.wallMid-tb[0].w)/DAY),0,n-1),today=Math.round((getDay(loc,Date.now()).wallMid-tb[0].w)/DAY);
   const W=box.clientWidth,H=box.clientHeight;if(!W||!H)return;
   if(changed('yr',loc.id+year+sel+'|'+today+W+'x'+H)){
-    const dpr=Math.min(devicePixelRatio||1,2),L=38,Tp=26,w=W-L-10,h=H-Tp-12,X=i=>L+i/(n-1)*w,Y=v=>Tp+clamp(v,0,24)/24*h;cg={L,w,n,tb};
+    const dpr=Math.min(devicePixelRatio||1,2),L=H24?38:46,Tp=26,w=W-L-10,h=H-Tp-12,X=i=>L+i/(n-1)*w,Y=v=>Tp+clamp(v,0,24)/24*h;cg={L,w,n,tb};
     const mark=(x,i,a,dots)=>{if(i<0||i>=n)return;const d=tb[i],px=X(i);x.strokeStyle=`rgba(255,255,255,${a})`;x.lineWidth=dots?1.5:1;x.setLineDash(dots?[]:[2,4]);x.beginPath();x.moveTo(px,Tp);x.lineTo(px,Tp+h);x.stroke();x.setLineDash([]);
       if(dots)for(const v of[d.sr,d.ss])if(v!=null){x.beginPath();x.arc(px,Y(v),4.5,0,7);x.fillStyle='#fff';x.fill();x.strokeStyle='rgba(0,0,0,.35)';x.lineWidth=1;x.stroke()}};
     if(changed('yrS',loc.id+year+'|'+today+W+'x'+H+dpr+H24)){
@@ -968,7 +986,18 @@ function renderYear(day,ts){
     $('cYear').innerHTML=`<div class="stats" style="margin-top:0"><div><span class="k">Sunrise</span><span class="v">${tH(day.t.sunrise,loc.tz)}</span></div><div><span class="k">Sunset</span><span class="v">${tH(day.t.sunset,loc.tz)}</span></div><div><span class="k">Longest day</span><span class="v">${durS(mx.len)}</span><span class="sub">${dMed(mx.start+DAY/2,loc.tz)}</span></div><div><span class="k">Shortest day</span><span class="v">${durS(mn.len)}</span><span class="sub">${dMed(mn.start+DAY/2,loc.tz)}</span></div></div>`;
   }
 }
+/* iPhone Duo hinge: always the middle of the unfolded display. The outer size covers that whole display; the page loses
+   a status rail on its right in landscape, or the status strip and any browser bars above it in portrait. */
+const segmentsMQ=matchMedia('(horizontal-viewport-segments:2), (vertical-viewport-segments:2)');
+function placeHinge(){
+  const w=outerWidth,h=outerHeight,long=Math.max(w,h),short=Math.min(w,h),root=document.documentElement;
+  const duo=navigator.maxTouchPoints>0&&!segmentsMQ.matches&&long>=930&&long<=970&&short>=650&&short<=690;
+  const axis=!duo?'':w>h?'x':'y',at=axis==='x'?w/2:h/2-(h-document.body.clientHeight);
+  if(!changed('hinge',axis+at))return;
+  if(axis){root.dataset.hinge=axis;root.style.setProperty('--hinge',at+'px')}else{delete root.dataset.hinge;root.style.removeProperty('--hinge')}
+}
 function render(){
+  placeHinge();
   const ts=T(),day=getDay(S.loc,ts);
   if(changed('oloc',S.loc.id+S.loc.name))$('oLocV').textContent=S.loc.name+'  ›';
   if(shown(hero))renderHero(day,ts);else tint(sky(sunPos(ts,S.loc.lat,S.loc.lng).alt));
@@ -1084,6 +1113,7 @@ $('instBtn').addEventListener('click',async()=>{if(!instEv)return;instEv.prompt(
 /* ───────── Boot ───────── */
 const layoutObserver=new ResizeObserver(schedule);
 for(const el of [hero,$('safe'),box])layoutObserver.observe(el);
+addEventListener('resize',schedule);
 setInterval(()=>{if(S.view==null&&!S.anim&&!document.hidden)render()},1000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)schedule()});
 setMode(S.min,true);
