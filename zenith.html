@@ -380,6 +380,11 @@ h2{margin:0;font:700 calc(28*var(--pt))/1.1 var(--display);letter-spacing:-.022e
 /* iOS can keep the previous orientation's height after a rotation or fold; use the display's own. */
 :root[data-full] body{height:var(--app-h)}
 :root[data-full] .scrim,:root[data-full][data-hinge=x] body>.app{bottom:auto;height:var(--app-h)}
+/* Outer display in landscape, full-screen sky: only the sky, centred on the whole display. The tab bar shows on arrival and on a tap, then fades. */
+:root[data-calm] .hero{--hl:max(var(--sal),var(--sar));--hr:max(var(--sal),var(--sar))}
+:root[data-calm] .app .mini-head{top:calc(15cqh + var(--sat))}
+:root[data-calm] .tabs{left:50%;right:auto;transform:translateX(-50%);transition:opacity .35s}
+:root[data-calm]:not([data-peek]) .tabs:not(:has(:focus-visible)){opacity:0;pointer-events:none}
 :root[data-hinge=x] .hero .mini-foot{padding-inline:calc(16px + var(--hl)) calc(16px + var(--hr))}
 :root[data-hinge=x] body{background:var(--p3,#050506)}
 :root[data-hinge=x] .app:not([data-tab=sky]){grid-template-columns:var(--hinge) minmax(0,1fr)}
@@ -1279,8 +1284,15 @@ function placeHinge(){
   const put=(k,v,name,val)=>{if(v){root.dataset[k]=v;if(name)root.style.setProperty(name,val+'px')}else{delete root.dataset[k];if(name)root.style.removeProperty(name)}};
   put('duo',duo);put('hinge',axis,'--hinge',at);put('full',full?'1':'','--app-h',h);
 }
+/* The calm view: see the data-calm styles. */
+let peekT;
+function peek(on){const d=document.documentElement;clearTimeout(peekT);d.toggleAttribute('data-peek',on);if(on)peekT=setTimeout(peek,3000,false)}
+function calmView(){
+  const d=document.documentElement,on=d.dataset.duo==='closed'&&$('app').dataset.tab==='sky'&&innerWidth>innerHeight*1.25;
+  if(d.hasAttribute('data-calm')!==on){d.toggleAttribute('data-calm',on);peek(on)}
+}
 function render(){
-  placeHinge();
+  placeHinge();calmView();
   const ts=T(),day=getDay(S.loc,ts);
   if(changed('oloc',S.loc.id+S.loc.name))$('oLocV').textContent=S.loc.name+'  ›';
   if(shown(hero))renderHero(day,ts);else tint(sky(sunPos(ts,S.loc.lat,S.loc.lng).alt));
@@ -1331,7 +1343,7 @@ $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&
 let drag=null;
 hero.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;drag={x:e.clientX,y:e.clientY,on:e.pointerType==='mouse',id:e.pointerId};if(drag.on){S.scrub=true;hero.setPointerCapture(e.pointerId);scrubTo(e)}});
 hero.addEventListener('pointermove',e=>{if(!drag)return;if(!drag.on){const dx=Math.abs(e.clientX-drag.x),dy=Math.abs(e.clientY-drag.y);if(dx>8&&dx>dy){drag.on=true;S.scrub=true;try{hero.setPointerCapture(drag.id)}catch(_){}}else if(dy>10){drag=null;return}}if(drag.on)scrubTo(e)});
-const endDrag=e=>{if(!drag)return;if(!drag.on&&e.type==='pointerup'&&Math.abs(e.clientX-drag.x)<8)scrubTo(e);drag=null;S.scrub=false;schedule()};
+const endDrag=e=>{if(!drag)return;if(!drag.on&&e.type==='pointerup'&&Math.abs(e.clientX-drag.x)<8){const d=document.documentElement;if(d.hasAttribute('data-calm'))peek(!d.hasAttribute('data-peek'));else scrubTo(e)}drag=null;S.scrub=false;schedule()};
 hero.addEventListener('pointerup',endDrag);hero.addEventListener('pointercancel',endDrag);
 function scrubTo(e){const r=hero.getBoundingClientRect(),day=getDay(S.loc,T());$('hint').classList.add('off');setView(day.start+clamp(geo.timeAt(e.clientX-r.left),0,.9999)*DAY)}
 document.addEventListener('click',e=>{if(e.target.closest('#backBtn,[data-now]'))travel(null,1100);const g=e.target.closest('[data-go]');if(g)travel(+g.dataset.go+(T()-getDay(S.loc,T()).start),1300)});
