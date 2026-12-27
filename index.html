@@ -97,9 +97,9 @@ h1 i{font-style:normal;font-weight:400;opacity:.86}
 .hero-foot div:last-child{text-align:right}
 .hero-foot .k{color:rgba(255,255,255,.74)}
 .hero-foot .v{font-size:clamp(16px,3.6cqh,20px);font-weight:500}
-.back{position:absolute;left:calc(50% + (var(--hl) - var(--hr))/2);bottom:calc(var(--foot) + 58px);transform:translateX(-50%);font-weight:600;animation:pop .35s var(--ease)}
-.back:active{transform:translateX(-50%) scale(.96)}
-@keyframes pop{from{opacity:0;transform:translateX(-50%) translateY(8px) scale(.94)}}
+.back{position:absolute;left:calc(50% + (var(--hl) - var(--hr))/2);bottom:calc(var(--foot) + 58px);transform:translateX(var(--bx,-50%));font-weight:600;animation:pop .35s var(--ease)}
+.back:active{transform:translateX(var(--bx,-50%)) scale(.96)}
+@keyframes pop{from{opacity:0;transform:translateX(var(--bx,-50%)) translateY(8px) scale(.94)}}
 .hint{position:absolute;left:var(--hl);right:var(--hr);bottom:calc(var(--foot) + 62px);text-align:center;font-size:calc(13*var(--pt));color:rgba(255,255,255,.72);pointer-events:none;transition:opacity .5s}
 .hint.off{opacity:0}
 /* ───────── Pane ───────── */
@@ -403,7 +403,9 @@ h2{margin:0;font:700 calc(28*var(--pt))/1.1 var(--display);letter-spacing:-.022e
 :root[data-hinge=x] .tabs{width:calc(100vw - var(--hinge) - var(--sar) - 32px)}
 :root[data-hinge=x] .app[data-tab=sky] :is(.mini-head,.hint){right:auto;width:var(--hinge);padding-right:12px}
 :root[data-hinge=x] .app[data-tab=sky] .mini-head{top:calc(max(11.5cqh,72px) + var(--sat))}
-:root[data-hinge=x] .app[data-tab=sky] .back{left:calc(var(--hinge)/2)}
+/* Back to now sits under the countdown or headline it resets, clear of the crease and the curve */
+:root[data-hinge=x] .app[data-tab=sky] .back{left:calc(var(--hinge)/2);bottom:auto;top:calc(max(11.5cqh,72px) + 20cqh + var(--sat))}
+:root[data-hinge=x] .app[data-tab=sky] .hero[data-mode=full] .back{--bx:0%;left:calc(16px + var(--hl));top:calc(236px + var(--sat))}
 :root[data-hinge=x] .app[data-tab=sky] .hero-foot{grid-template-columns:calc(var(--hinge)/2 - var(--sal) - 26px) auto 1fr}
 :root[data-hinge=x] .app[data-tab=sky] .hero-foot div:nth-child(2){transform:translateX(-50%)}
 :root[data-hinge=x] .scrim{justify-items:end;padding-right:calc(16px + var(--sar))}
