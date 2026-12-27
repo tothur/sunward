@@ -528,7 +528,7 @@ kbd{display:inline-block;min-width:26px;padding:3px 8px;background:rgba(255,255,
 <div class="scrim" id="scrim" hidden>
   <div class="sheet gut" role="dialog" aria-modal="true" aria-label="Places">
     <header><h2>Places</h2><div style="display:flex;gap:8px"><button class="btn" id="hereBtn">Use my location</button><button class="btn" id="doneBtn">Done</button></div></header>
-    <input id="q" type="search" placeholder="Add a city" autocomplete="off" aria-label="Search cities">
+    <input id="q" type="search" placeholder="Add a city or ski resort" autocomplete="off" aria-label="Search cities and ski resorts">
     <div class="list" id="plist"></div>
   </div>
 </div>
@@ -650,7 +650,9 @@ const SP=['March equinox','June solstice','September equinox','December solstice
 const EV=[['astroDawn','First light','Astronomical dawn','--violet'],['nautDawn','Nautical dawn','','--violet'],['dawn','Civil dawn','Blue hour begins','--blue'],['sunrise','Sunrise','','--sun'],['goldenEnd','Golden hour ends','','--gold'],['noon','Solar noon','Sun at its highest','--noon'],['golden','Golden hour','','--gold'],['sunset','Sunset','','--sun'],['dusk','Civil dusk','Blue hour ends','--blue'],['nautDusk','Nautical dusk','','--violet'],['astroDusk','Night','Astronomical dusk','--violet']];
 
 /* ───────── Places ───────── */
-const CITIES=`Amsterdam|Netherlands|52.37|4.9|Europe/Amsterdam
+const placeList=(rows,kind='')=>rows.split('\n').map(l=>{const[a,b,c,d,e]=l.split('|');return{id:a,name:a,country:b+kind,lat:+c,lng:+d,tz:e}});
+// The first place in a time zone is the default there, so add new ones to the later lists.
+const CITIES=[...placeList(`Amsterdam|Netherlands|52.37|4.9|Europe/Amsterdam
 Anchorage|United States|61.22|-149.9|America/Anchorage
 Athens|Greece|37.98|23.73|Europe/Athens
 Auckland|New Zealand|-36.85|174.76|Pacific/Auckland
@@ -710,7 +712,257 @@ Ushuaia|Argentina|-54.8|-68.3|America/Argentina/Ushuaia
 Vancouver|Canada|49.28|-123.12|America/Vancouver
 Vienna|Austria|48.21|16.37|Europe/Vienna
 Warsaw|Poland|52.23|21.01|Europe/Warsaw
-Zürich|Switzerland|47.38|8.54|Europe/Zurich`.split('\n').map(l=>{const[a,b,c,d,e]=l.split('|');return{id:a,name:a,country:b,lat:+c,lng:+d,tz:e}});
+Zürich|Switzerland|47.38|8.54|Europe/Zurich`),
+...placeList(`Zagreb|Croatia|45.81|15.98|Europe/Zagreb
+Riyadh|Saudi Arabia|24.69|46.72|Asia/Riyadh
+Aberdeen|United Kingdom|57.15|-2.1|Europe/London
+Abu Dhabi|United Arab Emirates|24.45|54.38|Asia/Dubai
+Accra|Ghana|5.56|-0.2|Africa/Accra
+Addis Ababa|Ethiopia|9.02|38.75|Africa/Addis_Ababa
+Adelaide|Australia|-34.93|138.6|Australia/Adelaide
+Algiers|Algeria|36.75|3.04|Africa/Algiers
+Almaty|Kazakhstan|43.25|76.92|Asia/Almaty
+Amman|Jordan|31.96|35.95|Asia/Amman
+Ankara|Türkiye|39.92|32.85|Europe/Istanbul
+Antananarivo|Madagascar|-18.91|47.54|Indian/Antananarivo
+Antwerp|Belgium|51.22|4.4|Europe/Brussels
+Asunción|Paraguay|-25.29|-57.65|America/Asuncion
+Atlanta|United States|33.75|-84.39|America/New_York
+Austin|United States|30.27|-97.74|America/Chicago
+Baku|Azerbaijan|40.38|49.89|Asia/Baku
+Beirut|Lebanon|33.89|35.5|Asia/Beirut
+Belfast|United Kingdom|54.6|-5.93|Europe/London
+Belgrade|Serbia|44.8|20.47|Europe/Belgrade
+Bengaluru|India|12.97|77.59|Asia/Kolkata
+Bergen|Norway|60.39|5.32|Europe/Oslo
+Bilbao|Spain|43.26|-2.93|Europe/Madrid
+Bologna|Italy|44.49|11.34|Europe/Rome
+Bordeaux|France|44.84|-0.58|Europe/Paris
+Boston|United States|42.36|-71.06|America/New_York
+Brașov|Romania|45.65|25.61|Europe/Bucharest
+Brasília|Brazil|-15.78|-47.93|America/Sao_Paulo
+Bratislava|Slovakia|48.15|17.11|Europe/Bratislava
+Brisbane|Australia|-27.47|153.03|Australia/Brisbane
+Brno|Czechia|49.2|16.61|Europe/Prague
+Busan|South Korea|35.18|129.08|Asia/Seoul
+Calgary|Canada|51.05|-114.07|America/Edmonton
+Caracas|Venezuela|10.49|-66.88|America/Caracas
+Cardiff|United Kingdom|51.48|-3.18|Europe/London
+Casablanca|Morocco|33.59|-7.62|Africa/Casablanca
+Chennai|India|13.09|80.27|Asia/Kolkata
+Chișinău|Moldova|47.01|28.86|Europe/Chisinau
+Christchurch|New Zealand|-43.53|172.64|Pacific/Auckland
+Cluj-Napoca|Romania|46.77|23.6|Europe/Bucharest
+Cologne|Germany|50.94|6.96|Europe/Berlin
+Colombo|Sri Lanka|6.93|79.85|Asia/Colombo
+Cork|Ireland|51.9|-8.47|Europe/Dublin
+Dakar|Senegal|14.69|-17.45|Africa/Dakar
+Dallas|United States|32.78|-96.8|America/Chicago
+Dar es Salaam|Tanzania|-6.82|39.27|Africa/Dar_es_Salaam
+Debrecen|Hungary|47.53|21.63|Europe/Budapest
+Detroit|United States|42.33|-83.05|America/Detroit
+Dhaka|Bangladesh|23.71|90.41|Asia/Dhaka
+Doha|Qatar|25.29|51.53|Asia/Qatar
+Dubrovnik|Croatia|42.65|18.09|Europe/Zagreb
+Edinburgh|United Kingdom|55.95|-3.2|Europe/London
+Edmonton|Canada|53.55|-113.47|America/Edmonton
+Florence|Italy|43.78|11.25|Europe/Rome
+Frankfurt|Germany|50.12|8.68|Europe/Berlin
+Gdańsk|Poland|54.35|18.65|Europe/Warsaw
+Geneva|Switzerland|46.2|6.15|Europe/Zurich
+Glasgow|United Kingdom|55.87|-4.26|Europe/London
+Gothenburg|Sweden|57.71|11.97|Europe/Stockholm
+Graz|Austria|47.07|15.45|Europe/Vienna
+Guatemala City|Guatemala|14.64|-90.51|America/Guatemala
+Győr|Hungary|47.68|17.64|Europe/Budapest
+Halifax|Canada|44.65|-63.57|America/Halifax
+Hamburg|Germany|53.55|9.99|Europe/Berlin
+Hanoi|Vietnam|21.02|105.84|Asia/Bangkok
+Havana|Cuba|23.13|-82.38|America/Havana
+Ho Chi Minh City|Vietnam|10.82|106.63|Asia/Ho_Chi_Minh
+Hobart|Australia|-42.88|147.33|Australia/Hobart
+Houston|United States|29.76|-95.36|America/Chicago
+Innsbruck|Austria|47.26|11.39|Europe/Vienna
+Jeddah|Saudi Arabia|21.54|39.2|Asia/Riyadh
+Jerusalem|Israel|31.77|35.22|Asia/Jerusalem
+Johannesburg|South Africa|-26.2|28.04|Africa/Johannesburg
+Kampala|Uganda|0.32|32.58|Africa/Kampala
+Karachi|Pakistan|24.86|67.01|Asia/Karachi
+Kathmandu|Nepal|27.7|85.32|Asia/Kathmandu
+Kingston|Jamaica|18|-76.79|America/Jamaica
+Kinshasa|DR Congo|-4.33|15.31|Africa/Kinshasa
+Kolkata|India|22.56|88.36|Asia/Kolkata
+Košice|Slovakia|48.71|21.26|Europe/Bratislava
+Kraków|Poland|50.06|19.94|Europe/Warsaw
+Kuala Lumpur|Malaysia|3.14|101.69|Asia/Kuala_Lumpur
+Kuwait City|Kuwait|29.37|47.98|Asia/Kuwait
+Kyiv|Ukraine|50.45|30.52|Europe/Kiev
+Kyoto|Japan|35.02|135.75|Asia/Tokyo
+La Paz|Bolivia|-16.5|-68.15|America/La_Paz
+Las Palmas|Spain|28.1|-15.41|Atlantic/Canary
+Las Vegas|United States|36.17|-115.14|America/Los_Angeles
+Leipzig|Germany|51.34|12.37|Europe/Berlin
+Lille|France|50.63|3.06|Europe/Paris
+Ljubljana|Slovenia|46.05|14.51|Europe/Ljubljana
+Łódź|Poland|51.77|19.47|Europe/Warsaw
+Longyearbyen|Svalbard|78.22|15.65|Arctic/Longyearbyen
+Lusaka|Zambia|-15.41|28.29|Africa/Lusaka
+Luxembourg|Luxembourg|49.61|6.13|Europe/Luxembourg
+Lviv|Ukraine|49.84|24.02|Europe/Kiev
+Lyon|France|45.75|4.85|Europe/Paris
+Málaga|Spain|36.72|-4.42|Europe/Madrid
+Malmö|Sweden|55.61|13|Europe/Stockholm
+Manchester|United Kingdom|53.48|-2.24|Europe/London
+Manila|Philippines|14.6|120.98|Asia/Manila
+Marrakesh|Morocco|31.63|-8|Africa/Casablanca
+Marseille|France|43.3|5.38|Europe/Paris
+Medellín|Colombia|6.25|-75.56|America/Bogota
+Miami|United States|25.77|-80.19|America/New_York
+Milan|Italy|45.46|9.19|Europe/Rome
+Minneapolis|United States|44.98|-93.26|America/Chicago
+Montevideo|Uruguay|-34.9|-56.19|America/Montevideo
+Munich|Germany|48.14|11.58|Europe/Berlin
+Muscat|Oman|23.58|58.41|Asia/Muscat
+Nantes|France|47.22|-1.55|Europe/Paris
+Naples|Italy|40.85|14.27|Europe/Rome
+New Orleans|United States|29.95|-90.08|America/Chicago
+Nice|France|43.7|7.27|Europe/Paris
+Nicosia|Cyprus|35.17|33.36|Asia/Nicosia
+Nuuk|Greenland|64.18|-51.72|America/Godthab
+Osaka|Japan|34.69|135.5|Asia/Tokyo
+Ottawa|Canada|45.41|-75.7|America/Toronto
+Oulu|Finland|65.01|25.47|Europe/Helsinki
+Palermo|Italy|38.12|13.36|Europe/Rome
+Palma|Spain|39.57|2.65|Europe/Madrid
+Panama City|Panama|8.99|-79.52|America/Panama
+Pécs|Hungary|46.07|18.23|Europe/Budapest
+Perth|Australia|-31.95|115.86|Australia/Perth
+Philadelphia|United States|39.95|-75.16|America/New_York
+Phoenix|United States|33.45|-112.07|America/Phoenix
+Podgorica|Montenegro|42.44|19.26|Europe/Podgorica
+Portland|United States|45.52|-122.68|America/Los_Angeles
+Porto|Portugal|41.15|-8.61|Europe/Lisbon
+Quebec City|Canada|46.81|-71.21|America/Toronto
+Queenstown|New Zealand|-45.03|168.66|Pacific/Auckland
+Quito|Ecuador|-0.23|-78.52|America/Guayaquil
+Riga|Latvia|56.95|24.11|Europe/Riga
+Rotterdam|Netherlands|51.92|4.48|Europe/Amsterdam
+Rovaniemi|Finland|66.5|25.73|Europe/Helsinki
+Salt Lake City|United States|40.76|-111.89|America/Denver
+Salzburg|Austria|47.8|13.04|Europe/Vienna
+San Diego|United States|32.72|-117.16|America/Los_Angeles
+San José|Costa Rica|9.93|-84.08|America/Costa_Rica
+San Juan|Puerto Rico|18.47|-66.11|America/Puerto_Rico
+Santo Domingo|Dominican Republic|18.47|-69.89|America/Santo_Domingo
+Sapporo|Japan|43.07|141.35|Asia/Tokyo
+Sarajevo|Bosnia and Herzegovina|43.85|18.36|Europe/Sarajevo
+Seville|Spain|37.38|-5.97|Europe/Madrid
+Skopje|North Macedonia|42|21.43|Europe/Skopje
+Sofia|Bulgaria|42.7|23.32|Europe/Sofia
+Split|Croatia|43.51|16.44|Europe/Zagreb
+Strasbourg|France|48.58|7.75|Europe/Paris
+Stuttgart|Germany|48.78|9.18|Europe/Berlin
+Suva|Fiji|-18.14|178.44|Pacific/Fiji
+Szeged|Hungary|46.25|20.15|Europe/Budapest
+Taipei|Taiwan|25.05|121.53|Asia/Taipei
+Tallinn|Estonia|59.44|24.75|Europe/Tallinn
+Tashkent|Uzbekistan|41.26|69.22|Asia/Tashkent
+Tbilisi|Georgia|41.69|44.83|Asia/Tbilisi
+Tehran|Iran|35.69|51.42|Asia/Tehran
+Tel Aviv|Israel|32.08|34.78|Asia/Jerusalem
+Thessaloniki|Greece|40.64|22.94|Europe/Athens
+Tirana|Albania|41.33|19.82|Europe/Tirane
+Tórshavn|Faroe Islands|62.01|-6.77|Atlantic/Faroe
+Trondheim|Norway|63.43|10.4|Europe/Oslo
+Tunis|Tunisia|36.82|10.17|Africa/Tunis
+Turin|Italy|45.07|7.69|Europe/Rome
+Ulaanbaatar|Mongolia|47.91|106.88|Asia/Ulaanbaatar
+Valencia|Spain|39.47|-0.38|Europe/Madrid
+Valletta|Malta|35.9|14.51|Europe/Malta
+Venice|Italy|45.44|12.33|Europe/Rome
+Vilnius|Lithuania|54.69|25.28|Europe/Vilnius
+Washington, D.C.|United States|38.9|-77.04|America/New_York
+Wellington|New Zealand|-41.29|174.78|Pacific/Auckland
+Windhoek|Namibia|-22.56|17.08|Africa/Windhoek
+Winnipeg|Canada|49.88|-97.15|America/Winnipeg
+Wrocław|Poland|51.1|17.03|Europe/Warsaw
+Yerevan|Armenia|40.18|44.51|Asia/Yerevan
+Zanzibar|Tanzania|-6.16|39.2|Africa/Dar_es_Salaam`),
+...placeList(`Alpe d’Huez|France|45.09|6.07|Europe/Paris
+Andermatt|Switzerland|46.64|8.59|Europe/Zurich
+Åre|Sweden|63.4|13.08|Europe/Stockholm
+Arosa|Switzerland|46.78|9.68|Europe/Zurich
+Avoriaz|France|46.19|6.77|Europe/Paris
+Bad Gastein|Austria|47.12|13.13|Europe/Vienna
+Bad Kleinkirchheim|Austria|46.81|13.79|Europe/Vienna
+Bansko|Bulgaria|41.84|23.49|Europe/Sofia
+Baqueira-Beret|Spain|42.7|0.93|Europe/Madrid
+Bormio|Italy|46.47|10.37|Europe/Rome
+Borovets|Bulgaria|42.27|23.6|Europe/Sofia
+Breuil-Cervinia|Italy|45.94|7.63|Europe/Rome
+Chamonix|France|45.92|6.87|Europe/Paris
+Cortina d’Ampezzo|Italy|46.54|12.14|Europe/Rome
+Courchevel|France|45.42|6.63|Europe/Paris
+Courmayeur|Italy|45.79|6.97|Europe/Rome
+Crans-Montana|Switzerland|46.31|7.48|Europe/Zurich
+Davos|Switzerland|46.8|9.84|Europe/Zurich
+Engelberg|Switzerland|46.82|8.4|Europe/Zurich
+Flachau|Austria|47.34|13.39|Europe/Vienna
+Garmisch-Partenkirchen|Germany|47.49|11.1|Europe/Berlin
+Geilo|Norway|60.53|8.21|Europe/Oslo
+Grandvalira|Andorra|42.58|1.65|Europe/Andorra
+Grindelwald|Switzerland|46.62|8.04|Europe/Zurich
+Hemsedal|Norway|60.86|8.55|Europe/Oslo
+Hintertux|Austria|47.11|11.68|Europe/Vienna
+Ischgl|Austria|47.01|10.29|Europe/Vienna
+Jahorina|Bosnia and Herzegovina|43.74|18.57|Europe/Sarajevo
+Jasná|Slovakia|48.97|19.58|Europe/Bratislava
+Kaprun|Austria|47.27|12.76|Europe/Vienna
+Kitzbühel|Austria|47.45|12.39|Europe/Vienna
+Klosters|Switzerland|46.87|9.88|Europe/Zurich
+Kopaonik|Serbia|43.29|20.81|Europe/Belgrade
+Kranjska Gora|Slovenia|46.48|13.79|Europe/Ljubljana
+La Plagne|France|45.51|6.68|Europe/Paris
+Lech|Austria|47.21|10.14|Europe/Vienna
+Les Arcs|France|45.57|6.8|Europe/Paris
+Les Deux Alpes|France|45.01|6.12|Europe/Paris
+Levi|Finland|67.8|24.81|Europe/Helsinki
+Livigno|Italy|46.54|10.14|Europe/Rome
+Madonna di Campiglio|Italy|46.23|10.83|Europe/Rome
+Mayrhofen|Austria|47.17|11.87|Europe/Vienna
+Megève|France|45.86|6.62|Europe/Paris
+Méribel|France|45.4|6.57|Europe/Paris
+Morzine|France|46.18|6.71|Europe/Paris
+Nassfeld|Austria|46.56|13.28|Europe/Vienna
+Oberstdorf|Germany|47.41|10.28|Europe/Berlin
+Obertauern|Austria|47.25|13.56|Europe/Vienna
+Ortisei|Italy|46.57|11.67|Europe/Rome
+Poiana Brașov|Romania|45.6|25.55|Europe/Bucharest
+Ruka|Finland|66.17|29.15|Europe/Helsinki
+Saalbach|Austria|47.39|12.64|Europe/Vienna
+Saas-Fee|Switzerland|46.11|7.93|Europe/Zurich
+Sälen|Sweden|61.16|13.27|Europe/Stockholm
+Schladming|Austria|47.39|13.69|Europe/Vienna
+Seefeld|Austria|47.33|11.19|Europe/Vienna
+Serfaus|Austria|47.04|10.6|Europe/Vienna
+Sestriere|Italy|44.96|6.88|Europe/Rome
+Sierra Nevada|Spain|37.1|-3.4|Europe/Madrid
+Sölden|Austria|46.97|11.01|Europe/Vienna
+Špindlerův Mlýn|Czechia|50.73|15.61|Europe/Prague
+St. Anton am Arlberg|Austria|47.13|10.27|Europe/Vienna
+St. Moritz|Switzerland|46.5|9.84|Europe/Zurich
+Štrbské Pleso|Slovakia|49.12|20.06|Europe/Bratislava
+Stubai Glacier|Austria|46.99|11.12|Europe/Vienna
+Tignes|France|45.47|6.91|Europe/Paris
+Trysil|Norway|61.31|12.26|Europe/Oslo
+Val d’Isère|France|45.45|6.98|Europe/Paris
+Val Gardena|Italy|46.56|11.76|Europe/Rome
+Val Thorens|France|45.3|6.58|Europe/Paris
+Verbier|Switzerland|46.1|7.23|Europe/Zurich
+Wengen|Switzerland|46.61|7.92|Europe/Zurich
+Zakopane|Poland|49.3|19.95|Europe/Warsaw
+Zell am See|Austria|47.32|12.8|Europe/Vienna
+Zermatt|Switzerland|46.02|7.75|Europe/Zurich`,' · Ski resort')];
 const city=n=>CITIES.find(c=>c.name===n);
 let myTz='UTC';try{myTz=Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC'}catch(e){}
 const store={get(){try{return JSON.parse(localStorage.getItem('zenith.v1'))||{}}catch(e){return{}}},set(v){try{localStorage.setItem('zenith.v1',JSON.stringify(v))}catch(e){}}};
@@ -1069,11 +1321,14 @@ function placeRow(p,i,isSaved){
   const now=Date.now(),pos=sunPos(now,p.lat,p.lng),[top,,,,hor]=sky(pos.alt),[a,b]=phaseName(pos.alt,sunPos(now+6e4,p.lat,p.lng).alt>pos.alt);
   return`<div class="place" ${isSaved&&p.id===S.loc.id?'aria-current="true"':''}><button data-${isSaved?'sel':'add'}="${esc(p.id)}" style="display:flex;align-items:center;gap:12px;flex:1;min-width:0;text-align:left"><i class="orb" style="background:linear-gradient(${rgb(top)},${rgb(hor)})"></i><span class="l"><b>${esc(p.name)}</b><em>${esc(p.country)}</em></span><span class="t">${tH(now,p.tz)}<em>${a} ${b}</em></span></button>${isSaved&&S.places.length>1?`<button class="rm" data-rm="${esc(p.id)}" aria-label="Remove ${esc(p.name)}">×</button>`:''}</div>`;
 }
+// Search ignores accents, letters that carry their own stroke, and punctuation: "sao paulo", "tromso", "st anton".
+const FOLD={ø:'o',ł:'l',đ:'d',ı:'i',ß:'ss',æ:'ae',œ:'oe'},plain=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f.,'’]/g,'').replace(/[øłđıßæœ]/g,c=>FOLD[c]).replace(/[-·\s]+/g,' ').trim();
 function renderPlaces(){
-  const s=q.value.trim().toLowerCase();
+  const s=plain(q.value);
   if(!s){$('plist').innerHTML=S.places.map((p,i)=>placeRow(p,i,true)).join('');return}
-  const hits=CITIES.filter(c=>(c.name+' '+c.country).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').includes(s.normalize('NFD').replace(/[̀-ͯ]/g,''))).slice(0,12);
-  $('plist').innerHTML=hits.length?hits.map((p,i)=>placeRow(p,i,false)).join(''):`<p class="sub" style="padding:14px 4px">No city matches “${esc(q.value)}”. Try a larger city nearby.</p>`;
+  const rank=c=>{const n=plain(c.name);return n.startsWith(s)?0:(' '+n).includes(' '+s)?1:n.includes(s)?2:3};
+  const hits=CITIES.filter(c=>plain(c.name+' '+c.country).includes(s)).map(c=>[rank(c),c]).sort((a,b)=>a[0]-b[0]||a[1].name.localeCompare(b[1].name)).slice(0,80).map(h=>h[1]);
+  $('plist').innerHTML=hits.length?hits.map((p,i)=>placeRow(p,i,false)).join(''):`<p class="sub" style="padding:14px 4px">No place matches “${esc(q.value)}”. Try a larger city nearby.</p>`;
 }
 function choose(p){S.loc=p;persist();closeSheet();travel(S.view,1);if(!reduced)hero.animate([{opacity:.2},{opacity:1}],{duration:560,easing:'cubic-bezier(.2,.8,.2,1)'})}
 const openSheet=()=>{q.value='';scrim.hidden=false;renderPlaces()},closeSheet=()=>{scrim.hidden=true};
